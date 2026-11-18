@@ -57,9 +57,22 @@
   mm.add({ wide: '(min-width: 761px)', motion: '(prefers-reduced-motion: no-preference)' }, function (ctx) {
     var c = ctx.conditions;
     if (!c.wide) {
-      // phones: a vertical stack whose photos and facts rise in
-      if (c.motion && window.ScrollTrigger) panels.forEach(function (p) { gsap.from(p.querySelectorAll('.js-ph, .js-meta > *'), { y: 50, opacity: 0, duration: .9, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: p, start: 'top 82%', once: true } }); });
-      return;
+      // phones: the cards are slides in a row you swipe (CSS scroll snapping); the dots follow the slide in view and
+      // jump to a slide when tapped, and the bar shows how far along the row you are
+      var onScroll = function () {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        stops.forEach(function (p, k) { var d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+        mark(Math.min(best, panels.length - 1));
+        var span = track.scrollWidth - track.clientWidth; bar.style.transform = 'scaleX(' + (span > 0 ? track.scrollLeft / span : 0).toFixed(4) + ')';
+      };
+      var onTap = function (ev) { var d = ev.target.closest('button'); if (!d) return; var p = panels[+d.getAttribute('data-i')]; track.scrollTo({ left: p.offsetLeft - (track.clientWidth - p.offsetWidth) / 2, behavior: c.motion ? 'smooth' : 'auto' }); };
+      // the browser keeps a snapped row on the card it snapped to first, which was the closing card before the twelve
+      // destinations were added in front of it: start the row back at the first destination
+      var toStart = function () { track.scrollLeft = 0; onScroll(); };
+      track.addEventListener('scroll', onScroll, { passive: true }); dotsEl.addEventListener('click', onTap);
+      toStart(); requestAnimationFrame(toStart);
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      return function () { track.removeEventListener('scroll', onScroll); dotsEl.removeEventListener('click', onTap); };
     }
     var state = { x: 0 }, cur = 0, inView = false, hold = false, timer = 0, HOLD = 4600;
     var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
