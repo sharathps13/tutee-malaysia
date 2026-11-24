@@ -39,8 +39,11 @@
   var wash = $('[data-wash]'), nav = $('[data-nav]'), prog = $('[data-prog]');
   var secs = $$('main .sec'), curSec = null, placeColour = null;
   secs.forEach(function (s, i) { if (i > 0 && !s.classList.contains('hero')) s.style.setProperty('--prev', i === 1 ? 'rgba(10,26,92,0)' : secs[i - 1].getAttribute('data-bg')); });
+  var phoneW = window.matchMedia('(max-width: 760px)').matches;
   if (motion) $$('main > .sec:not(.hero) > .wrap').forEach(function (w) {
-    gsap.fromTo(w, { y: 90, opacity: .2 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w.parentElement, start: 'top 96%', end: 'top 30%', scrub: .6 } });
+    // on a phone the rise is short and done by the time the heading is two thirds of the way up the screen
+    if (phoneW) gsap.fromTo(w, { y: 36, opacity: .35 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w.parentElement, start: 'top 100%', end: 'top 68%', scrub: .4 } });
+    else gsap.fromTo(w, { y: 90, opacity: .2 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w.parentElement, start: 'top 96%', end: 'top 30%', scrub: .6 } });
   });
   var dock = $('[data-dock]'), dks = $$('[data-dk]'), dockI = $('[data-dock-i]'), dockName = $('[data-dock-name]');
   function setWash(c, instant) { if (!gsap) return; gsap.to(wash, { backgroundColor: c, duration: instant ? 0 : 1, ease: 'power2.out', overwrite: true }); }

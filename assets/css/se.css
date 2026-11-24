@@ -170,3 +170,13 @@
   .lf-band .lf-run + .lf-run, .lf-band > :nth-child(2) { display: none; }
   .hg-card:nth-child(even) { display: none; }
 }
+
+/* ---------- phone polish ---------- */
+@media (max-width: 760px) {
+  /* the top bar is near-solid on phones, so headings scrolling underneath never ghost through the glass */
+  .nav.is-bar::before { background: rgba(255,255,255,.93); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  /* Student Pass: the page tabs were cut off at the bottom; the card's arrows and dots already move between pages */
+  .fl-tabs { display: none; }
+  /* the footer clears the action bar, which now stays up to the end of the page */
+  .foot > .wrap:last-child { padding-bottom: calc(var(--nr-h) + 72px); }
+}

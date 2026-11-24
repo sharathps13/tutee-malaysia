@@ -196,7 +196,7 @@ function init() {
     endEl.classList.toggle('on', v > .01); endEl.classList.toggle('live', v > .6);
   }
   const FROM = -S.coilIn, TO = (N - 1) + HOLD + ZOOM + REST,
-    STEP = matchMedia('(max-width: 560px)').matches ? .27 : matchMedia('(max-width: 760px)').matches ? .36 : S.cardStep;   // a phone gets a shorter scroll through the coil
+    STEP = matchMedia('(max-width: 560px)').matches ? .2 : matchMedia('(max-width: 760px)').matches ? .36 : S.cardStep;   // a phone gets a shorter scroll through the coil
   function layout() {
     vw = stage.clientWidth || 1; vh = stage.clientHeight || 1;
     if (!prSet) { prSet = true; renderer.setPixelRatio(window.TCPerf ? window.TCPerf.dpr(1.5) : Math.min(window.devicePixelRatio || 1, 1.5)); }

@@ -26,7 +26,7 @@
   function update() {
     ticking = false;
     var past = !!hero && hero.getBoundingClientRect().bottom < 80;
-    var on = phone.matches && past && (!begin || begin.getBoundingClientRect().top > window.innerHeight * .75) && !html.classList.contains('menu-on');
+    var on = phone.matches && past && (!begin || begin.getBoundingClientRect().top > window.innerHeight * .75 || begin.getBoundingClientRect().bottom < window.innerHeight * .4) && !html.classList.contains('menu-on');
     bar.classList.toggle('is-on', on); html.classList.toggle('mbar-on', on); html.classList.toggle('past-hero', past);
   }
   function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
