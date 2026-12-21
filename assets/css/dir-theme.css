@@ -54,6 +54,8 @@ body.dir { background-attachment: fixed; }
 :is(.dirpop, body.dir) .tools .search input::placeholder { color: var(--muted); }
 :is(.dirpop, body.dir) .sel { height: 52px; border-radius: 18px; background: var(--island-2); box-shadow: none; }
 :is(.dirpop, body.dir) .sel:hover { background: var(--island-3); }
+/* the selects drop their own outline, so the field shows the keyboard focus ring, as the search field does */
+:is(.dirpop, body.dir) .sel:has(select:focus-visible) { box-shadow: inset 0 0 0 2px var(--sun); }
 :is(.dirpop, body.dir) .sel span { color: var(--muted); }
 :is(.dirpop, body.dir) .sel select { color: #fff; }
 :is(.dirpop, body.dir) .sel select option { color: #111; }
@@ -66,8 +68,8 @@ body.dir { background-attachment: fixed; }
 :is(.dirpop, body.dir) .card { gap: 12px; border-radius: 28px; background: rgba(255,255,255,.93); color: var(--ink); box-shadow: 0 30px 60px -34px rgba(8,4,30,.8); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 :is(.dirpop, body.dir) .rank { display: grid; place-items: center; align-content: center; gap: 2px; min-width: 56px; height: 56px; padding: 0 8px; border-radius: 26%; background: linear-gradient(160deg, #FFE680, var(--sun) 60%, #E6A800); color: var(--navy); font: 800 22px / 1 var(--grot); letter-spacing: -.03em; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 20px -12px rgba(0,0,0,.5); }
 :is(.dirpop, body.dir) .rank small { order: -1; font: 700 9px / 1 var(--sans); letter-spacing: .12em; }
-:is(.dirpop, body.dir) .rank--none { width: 56px; padding: 0 6px; background: #E9E9EF; color: #6B6B76; font: 700 10px / 1.15 var(--sans); text-align: center; box-shadow: none; }
-:is(.dirpop, body.dir) .type { padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); font-size: 11px; }
+:is(.dirpop, body.dir) .rank--none { width: 56px; padding: 0 6px; background: #E9E9EF; color: #666671; font: 700 10px / 1.15 var(--sans); text-align: center; box-shadow: none; }
+:is(.dirpop, body.dir) .type { padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); color: color-mix(in srgb, var(--c) 96%, #000); font-size: 11px; }
 :is(.dirpop, body.dir) .card h3 { font: 700 21px / 1.12 var(--grot); letter-spacing: -.02em; }
 :is(.dirpop, body.dir) .flds small { color: #6B6B76; opacity: 1; }
 :is(.dirpop, body.dir) .flds span { background: color-mix(in srgb, var(--fc, #0A1A5C) 11%, #fff); color: color-mix(in srgb, var(--fc, #0A1A5C) 80%, #000); }

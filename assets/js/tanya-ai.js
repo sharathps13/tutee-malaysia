@@ -41,7 +41,7 @@
         '<button type="button" class="ta-ib" data-ta-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>' +
       '<div class="ta-body" data-ta-body role="log" aria-live="polite"></div>' +
       '<div class="ta-sugg" data-ta-sugg></div>' +
-      '<form class="ta-f" data-ta-form><label class="sr-only" for="ta-in">Ask Tutee Connect AI a question</label><textarea id="ta-in" rows="1" placeholder="Ask about visas, costs, courses…" data-ta-in></textarea>' +
+      '<form class="ta-f" method="post" data-ta-form><label class="sr-only" for="ta-in">Ask Tutee Connect AI a question</label><textarea id="ta-in" rows="1" placeholder="Ask about visas, costs, courses…" data-ta-in></textarea>' +
         '<button type="submit" class="ta-send" aria-label="Send" data-ta-send><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 5.5 12z"/></svg></button>' +
         '<button type="button" class="ta-stop" aria-label="Stop answering" data-ta-stop hidden><i></i></button></form>' +
       '<p class="ta-note">Answers come straight from this website. A counsellor confirms anything important.</p>' +

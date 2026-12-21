@@ -33,7 +33,7 @@
 .pb-ticks i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--keep); color: #fff; font-size: 12px; font-style: normal; box-shadow: 0 0 12px rgba(18,161,80,.8); }
 .pb-no { font: 600 12px var(--mono); letter-spacing: .12em; opacity: .8; }
 .pb-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px; padding: clamp(16px, 2.4vw, 26px); background: linear-gradient(135deg, #FFFDF8, #F3E9D4); color: var(--ink); }
-.pb-back h4 { font: 800 clamp(18px, 2vw, 24px) var(--grot); }
+.pb-back h3 { font: 800 clamp(18px, 2vw, 24px) var(--grot); }
 .pb-back dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: clamp(11px, 1.2vw, 13.5px); }
 .pb-back dt { font: 700 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); padding-top: 2px; }
 .pb-back dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }

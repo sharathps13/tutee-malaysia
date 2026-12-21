@@ -1,0 +1,2 @@
+# Netlify runs the build script on Linux, which needs LF line endings.
+*.sh text eol=lf

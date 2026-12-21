@@ -186,7 +186,7 @@
       a: "**Not during term.** In semester breaks longer than seven days you may work **up to 20 hours a week** in **restaurants, petrol kiosks, mini markets or hotels**, and only with **prior Immigration Department approval**, which your institution applies for.",
       c: ['What is the Graduate Pass?', 'How can I fund my studies?'] },
     { id: 'graduate', t: 'The Graduate Pass', k: 'graduate pass after graduate stay post study twelve 12 month sponsor long term visit',
-      a: "The **Graduate Pass** is a Long-Term Visit Pass that lets you stay in Malaysia for **twelve months after a bachelor's degree or higher**, with part-time work in approved sectors and no employer sponsor.\n- Open to **32 nationalities**\n- Needs a **personal bond signed by a Malaysian citizen sponsor** earning at least **RM 1,500 a month**\n- For **Indian and Chinese nationals** it is decided **case by case** and is currently authorised until **31 December 2026**, so we check the rule before you rely on it",
+      a: "The **Graduate Pass** is a Long-Term Visit Pass that lets you stay in Malaysia for **twelve months after a bachelor's degree or higher**, with part-time work in approved sectors and no employer sponsor.\n- Open to **32 nationalities**\n- Needs a **personal bond signed by a Malaysian citizen sponsor** earning at least **RM 1,500 a month**\n- For **Indian nationals**, eligibility is **confirmed under current Malaysian Immigration policy at the time of application**: we verify the latest rule before you build your post-study plan",
       c: ['What comes after the Graduate Pass?', 'Can I work while I study?'] },
     { id: 'career', t: 'Employment Pass and Permanent Residence', k: 'employment pass permanent residence pr career long term job after graduate pass entry permit settle',
       a: "After the Graduate Pass, the long-term route is an **employer-sponsored Employment Pass**, and later an **Entry Permit for Permanent Residence** once you are established. Our **End-to-end settlement** service maps it out: checking your nationality against the Graduate Pass list, lining up the sponsor it needs, then employer sponsorship.",
@@ -225,7 +225,7 @@
       a: "Malaysia is about **4 hours from Chennai** by air, so a short-notice trip home is easy. Penang has direct flights too, and Kuala Lumpur International Airport (**KLIA**) is in Selangor.",
       c: ['Why study in Malaysia?', 'Where could I live?'] },
     { id: 'evaluation', t: 'The free evaluation', k: 'free evaluation counsellor profile call shortlist plan next step start question begin',
-      a: "Your place in Malaysia starts with a **free evaluation**:\n- **Answer six quick questions**: your marks, your budget and the course you have in mind\n- **A counsellor calls you** with a shortlist of universities and intakes that fit you\n- **You get your plan**: a budget and a Student Pass plan, ready when you are\n\n[Start my free evaluation](#begin)",
+      a: "Your place in Malaysia starts with a **free evaluation**:\n- **Answer six quick questions**: your marks, your budget and the course you have in mind\n- **A counsellor calls you** with a shortlist of universities and intakes that fit you\n- **You get your plan**: a budget and a Student Pass plan, ready when you are\n\n[Get My Free Malaysia Plan](#plan-form)",
       c: ['How do I contact you?', 'What services do you offer?'] },
     { id: 'contact', t: 'Contact', k: 'contact phone whatsapp email call office address reach number',
       a: "Talk to a counsellor any time on [WhatsApp](https://wa.me/917010902329), or call **+91 701-090-2329** (India) or **+971 55-379 9068** (UAE). Email **info@tuteeconnect.com**.\n- **India office:** 1st Floor, ALA Corner Complex, Virugambakkam, Chennai 600092\n- **UAE office:** Tutee Connect LLC FZ, Meydan Grandstand, Dubai\n\nOr book a " + EVAL + " and a counsellor calls you.",
@@ -235,7 +235,7 @@
       c: FALLBACK_CHIPS.slice(0, 3) },
     { id: 'choose', t: 'Choosing a university', k: 'choose select pick college university shortlist compare best suit help decide right',
       a: "Our **College selection** service compares all **391 EMGS institutions** against your interests and marks: public research universities, private universities, foreign branch campuses and university colleges. You see **module structures, credit requirements, placement years and graduate outcomes** before you choose.\n\nTell me a subject and a place (say, *computing in Penang*) and I'll show you who teaches it.",
-      c: ['Which universities are ranked highest?', 'Engineering in Selangor', 'Start my free evaluation'] },
+      c: ['Which universities are ranked highest?', 'Engineering in Selangor', 'Get My Free Malaysia Plan'] },
     { id: 'intake', t: 'Intakes', k: 'intake start month semester deadline session january september february',
       a: "Intakes and deadlines are set by **each institution and course**, and they change from year to year, so I'd rather not guess a list. Tell us when you'd like to start in the " + EVAL + " (it asks for your intake) and a counsellor comes back with the courses that fit, or " + WA + ".",
       c: ['What do I need to apply?', 'How does the Student Pass work?'] }
@@ -408,7 +408,7 @@
     if (/^(bye|goodbye|see you|cya)\b/.test(q)) return Promise.resolve({ text: 'Good luck with your Malaysia plans! A counsellor is a message away whenever you need one: ' + WA + '.', chips: ['Evaluate my profile'] });
     if (/\b(talk|speak|chat) (to|with) (a |an )?(counsellor|counselor|human|person|someone|agent)\b|^talk to a counsellor$/.test(q))
       return Promise.resolve({ text: 'Of course. ' + WA + ' any time, call **+91 701-090-2329**, or book a ' + EVAL + ' and a counsellor calls you with a shortlist, a budget and a Student Pass plan.', chips: ['What happens in the free evaluation?'] });
-    if (/^(evaluate my profile|start my free evaluation)$/.test(q)) return Promise.resolve(pick('evaluation'));
+    if (/^(evaluate my profile|start my free evaluation|get my free malaysia plan)$/.test(q)) return Promise.resolve(pick('evaluation'));
 
     var unsure = needsCounsellor(q);
     if (unsure) return Promise.resolve({ text: unsure + ' A counsellor can check it for you: ' + WA + ', or ask in the ' + EVAL + '.', chips: ['Talk to a counsellor', 'Evaluate my profile'] });

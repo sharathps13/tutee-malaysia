@@ -61,7 +61,8 @@
   var scroller = opts.scroller || null;
   function jump() {
     var t = $('[data-tools]'), r = t.getBoundingClientRect();
-    if (r.top > 140 || r.top < 0) { if (scroller) scroller.scrollTo({ top: scroller.scrollTop + r.top - 90, behavior: 'smooth' }); else window.scrollTo({ top: r.top + window.scrollY - 90, behavior: 'smooth' }); }
+    var how = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';   // no smooth scroll with reduced motion
+    if (r.top > 140 || r.top < 0) { if (scroller) scroller.scrollTo({ top: scroller.scrollTop + r.top - 90, behavior: how }); else window.scrollTo({ top: r.top + window.scrollY - 90, behavior: how }); }
   }
 
   /* read ?q= and ?field= from the landing page */
@@ -123,7 +124,7 @@
   /* back to the landing page: close this tab if the landing page opened it, otherwise navigate */
   function back(hash) {
     if (opts.onBack) { opts.onBack(hash); return; }
-    var target = './index.html' + (hash || '');
+    var target = './' + (hash || '');   // the home page's canonical URL, not /index.html
     try { if (window.opener && !window.opener.closed) { window.opener.focus(); if (hash) window.opener.location.hash = hash; window.close(); return; } } catch (e) { /* cross-origin */ }
     if (history.length <= 1) { window.close(); setTimeout(function () { location.href = target; }, 250); }
     else location.href = target;

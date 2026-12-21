@@ -1,0 +1,60 @@
+/* ---------- Conversion layer: calls to action that lead to the free-evaluation form ----------
+   Every link to the form points at #plan-form (the form's heading). It keeps clear of the fixed top bar through
+   scroll-margin-top, which app.js reads for its own scrolling as well. */
+#plan-form { scroll-margin-top: 112px; }
+
+/* hero: the eyebrow's intake note, and the trust strip under the buttons */
+.eyebrow .eb-t i { font-style: normal; opacity: .55; margin: 0 .3em; }
+.eyebrow .eb-t b { font-weight: inherit; color: var(--sun); }
+.hero-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 0; margin: 22px auto 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: rgba(255,255,255,.88); text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.hero-trust li { display: inline-flex; align-items: baseline; gap: .35em; padding: 0 16px; white-space: nowrap; }
+.hero-trust li + li { border-left: 1px solid rgba(255,255,255,.3); }
+.hero-trust b { font-family: var(--serif); font-weight: 500; font-size: 1.25em; color: var(--sun); }
+
+/* a text link to the form, used inside cards */
+.vn-plan, .fl-cta, .fq-talk { display: inline-flex; align-items: center; gap: .35em; font-weight: 800; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; transition: opacity .25s; }
+.vn-plan:hover, .fl-cta:hover, .fq-talk:hover { opacity: .8; }
+.vn-plan:focus-visible, .fl-cta:focus-visible, .fq-talk:focus-visible, .frl-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.vn-plan { justify-self: start; font-size: 15px; color: var(--sun); }
+.fl-cta { display: inline; font-size: 14.5px; color: var(--accent); }
+.fl-cta span { white-space: nowrap; }
+.fq-talk { min-height: 46px; padding: 0 6px; font-size: 14px; color: #fff; }
+
+/* Course finder: the strip under the phone */
+.cf-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 0 0 22px; padding: 18px 20px 18px 24px; border-radius: 22px; background: rgba(11,16,48,.06); box-shadow: inset 0 0 0 1px rgba(11,16,48,.08); }
+.cf-cta p { margin: 0; max-width: 56ch; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+
+/* Costs & funding: the film's chapter link */
+.frl-cta { justify-self: start; display: inline-flex; align-items: center; gap: .4em; margin-top: 6px; padding: 9px 16px; border-radius: 999px; background: var(--acc, #C7F0A0); color: #0a2a18; font-size: 14px; font-weight: 800; text-decoration: none; transition: transform .3s var(--ease), filter .3s; }
+.frl-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.frl-lh em { display: block; flex-basis: 100%; margin-top: 2px; font-style: normal; font-size: 12px; font-weight: 600; opacity: .7; }
+.frl-lh { flex-wrap: wrap; }
+
+/* Bringing your family: the bar after the four cards */
+.fh-cta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; width: min(1340px, calc(100% - 2 * var(--pad))); margin: 0 auto clamp(48px, 6vw, 88px); padding: 18px 24px; border-radius: 22px; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(11,16,48,.08), 0 20px 40px -30px rgba(11,16,48,.5); }
+.fh-cta p { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+
+/* the form: the reassurance line under the offices */
+.pb-trust { margin: 26px auto 0; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: .01em; opacity: .85; }
+.pb-trust i { font-style: normal; opacity: .55; margin: 0 .4em; }
+
+/* Semester breaks: a long word in a destination name never breaks in the middle (it read "Rainf orest");
+   the title sizes down a little so the longest word always fits its column */
+.escapes .js-meta h3 { overflow-wrap: normal; word-break: keep-all; hyphens: manual; font-size: clamp(34px, 4.4vw, 70px); }
+.escapes .js-meta h3 > * { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  #plan-form { scroll-margin-top: 78px; }
+  .hero-trust { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; margin-top: 14px; font-size: 11px; line-height: 1.25; }
+  .hero-trust li { flex-direction: column; align-items: center; gap: 1px; padding: 0 12px; white-space: normal; text-align: center; max-width: 118px; }
+  .hero-trust b { font-size: 1.45em; }
+  .cf-cta { padding: 16px; border-radius: 18px; }
+  .cf-cta p { font-size: 15px; }
+  .cf-cta .btn, .fh-cta .btn { width: 100%; justify-content: center; gap: .4em; padding-inline: 14px; font-size: 15px; white-space: nowrap; }
+  .fh-cta { margin-bottom: 40px; padding: 16px; border-radius: 18px; }
+  .fh-cta p { font-size: 15.5px; text-align: center; }
+  .escapes .js-meta h3 { font-size: 30px; }
+  .pb-trust { font-size: 13px; line-height: 1.6; }
+  .pb-trust i { display: none; }
+  .pb-trust { display: grid; gap: 2px; }
+}

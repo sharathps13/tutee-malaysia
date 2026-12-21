@@ -1,0 +1,7 @@
+# Tutee Connect Malaysia landing page.
+# The Netlify build (scripts/netlify-build.sh) appends the Sitemap line with
+# the site's full address.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /.netlify/

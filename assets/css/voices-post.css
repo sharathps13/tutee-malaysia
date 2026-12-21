@@ -42,3 +42,18 @@
   .voices .pt-dots { gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .voices .pt-card { opacity: 1; } .voices .pt-dots i { transition: none; } }
+
+/* ---------- Google reviews (shared tc-reviews.js / tc-reviews.css) ---------- */
+.voices[data-tc-reviews] { --tcr-ink: #fff; --tcr-muted: rgba(255, 255, 255, .85); --tcr-accent: var(--sun, #FFCC00); }
+.voices .tcr-summary { justify-content: center; text-align: center; margin: clamp(14px, 2.4vw, 26px) 0 0; }
+.voices.tcr-unavailable .tcr-summary { flex-direction: column; gap: .5rem; }
+.voices .pt[hidden] { display: none; }
+.voices .pt-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.voices .pt-name .tcr-name { color: inherit; }
+.voices .pt-meta .tcr-date { font-size: 1em; opacity: 1; }
+.voices .pt-post.tcr-text.is-clamped:not(.is-open) { display: block; -webkit-line-clamp: none; line-clamp: none; max-height: calc(var(--tcr-lines, 6) * 1.38em); overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 1.38em), transparent); mask-image: linear-gradient(#000 calc(100% - 1.38em), transparent); }
+.voices .pt-post { padding-top: .1em; }
+.voices .pt-card .tcr-more { align-self: flex-start; margin-top: -.5em; color: var(--pt-acc); font-size: .8em; }
+.voices .pt-src .tcr-link { color: var(--pt-acc); font-size: 1em; }
+.voices .pt-rate[hidden] { display: none; }
+.voices .pt-dots[hidden] { display: none; }

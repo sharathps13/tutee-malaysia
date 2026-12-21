@@ -42,7 +42,7 @@
   var up = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   root.innerHTML =
     '<div class="vn-deck" data-vn-deck>' +
-      '<div class="vn-platter"><div class="vn-rec" data-vn-rec><div class="vn-disc"><div class="vn-label" data-vn-label><img alt=""><b></b></div></div></div></div>' +
+      '<div class="vn-platter"><div class="vn-rec" data-vn-rec><div class="vn-disc"><div class="vn-label" data-vn-label><img alt="" loading="lazy"><b></b></div></div></div></div>' +
       '<i class="vn-pivot" aria-hidden="true"></i><i class="vn-arm" aria-hidden="true"></i>' +
       '<p class="vn-now" aria-hidden="true"><span class="vn-eq"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></span></p>' +
       '<div class="vn-ctrl"><span class="vn-rpm">33⅓ RPM</span><button type="button" class="vn-play" data-vn-play aria-label="Pause the record">' +
@@ -73,7 +73,8 @@
         '<li><i>B1</i><span>Featuring</span><u></u><b>' + p.chips.length + (p.chips.length === 1 ? ' university' : ' universities') + '</b></li>' +
       '</ol>' +
       '<div class="vn-chips">' + p.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
-      '<a class="vn-cta" href="' + p.href + '" target="_blank" rel="opener">See these campuses <span aria-hidden="true">→</span></a>';
+      '<a class="vn-cta" href="' + p.href + '" target="_blank" rel="opener">See these campuses <span aria-hidden="true">→</span></a>' +
+      '<a class="vn-plan" href="#plan-form">Shortlist Campuses in ' + esc(p.name) + ' <span aria-hidden="true">→</span></a>';
     sleeves.forEach(function (s, k) { s.classList.toggle('is-on', k === i); s.setAttribute('aria-pressed', String(k === i)); });
   }
   // from: where the new record starts its flight (the sleeve on the shelf, or wherever it was dropped)

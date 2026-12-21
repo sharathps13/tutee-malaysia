@@ -33,6 +33,45 @@ Preview at <http://localhost:8008> via `Start All Sites.command`, or
 `python3 ../_tooling/devserver.py malaysia --port 8008` (use `devserver.py`, not
 `serve.py`, if you need the enquiry form to POST).
 
+### Hand edits made after generation (November 2026): carry them into `_tooling`
+
+`index.html`, `universities.html` and `netlify.toml` were edited directly in this
+repository. Re-running the generators above will overwrite them, so port these changes
+into `_tooling` first:
+
+- **Head tags.** Both pages have a keyword-first title, a robots meta tag, Open Graph and
+  Twitter tags, a 96px favicon, and JSON-LD. Tags that need the site's full address
+  (canonical, `og:url`, `og:image`, JSON-LD) sit inside `<!--seo:abs … -->` comments with a
+  `{{SITE}}` placeholder. `scripts/netlify-build.sh`, the Netlify build command, fills them
+  in from `SITE_URL` (or Netlify's `URL`), writes `sitemap.xml`, adds the `Sitemap:` line to
+  `robots.txt`, sets deploy previews to `noindex`, and drops the root design-review PNGs
+  from the published site.
+- **Directory overlay.** The overlay copy of the directory inside `index.html` now uses
+  `<div class="dir-main">` and `<h2 class="h2 dh-title">`, so the page has one `<main>` and
+  one `<h1>`. The standalone `universities.html` keeps its own `<main>` and `<h1>`.
+- **CSP.** `netlify.toml` now allows Google Fonts (`fonts.googleapis.com`,
+  `fonts.gstatic.com`) and `api.rss2json.com`. The old policy blocked both, so on the live
+  site the Bricolage Grotesque / IBM Plex Mono headings fell back to system fonts and the
+  news relay never refreshed.
+- **Not indexed:** `/new-landing/`, `/new-landing-v14/` and `/ref/` (`X-Robots-Tag: noindex`).
+- **Hidden:** `README.md`, `netlify/`, `scripts/`, `serve.py` and the dotfiles return 404.
+- **Enquiry routing fixed:** the forced `/api/enquiry` → `/.netlify/functions/enquiry`
+  redirect was removed. The function declares `/api/enquiry` itself, and a function with a
+  custom path isn't served at `/.netlify/functions/enquiry`, so that redirect sent every
+  lead to a 404 on the live site. Its `config` also sets the rate limit: 10 requests a
+  minute per visitor. Other spellings of the path, such as `/API/enquiry`, get a 404 from
+  the function itself, and a ticked honeypot gets a normal-looking reply with nothing sent.
+- **Runtime and URLs:** `netlify.toml` pins Node 24 (Node 20 reached end-of-life in April
+  2026, Node 22 does in April 2027) and turns Pretty URLs off. Pretty URLs were on for this
+  site, so Netlify rewrote `universities.html` links to `/universities`, which didn't match
+  the canonical URLs or the sitemap.
+- **CSP `connect-src`:** `'self'` plus `api.rss2json.com`; the leftover `*.supabase.co`
+  wildcard is gone.
+- **Home links:** `universities.html` and the directory's "back" action (`assets/js/dir.js`)
+  link to `./`, the canonical home URL, instead of `./index.html`.
+- **New files:** `404.html`, `robots.txt`, `assets/img/og-study-in-malaysia.jpg` (logo
+  share card), `assets/img/logo/favicon-96.png`.
+
 The full content spec — every visa name, figure and source — is
 `../_tooling/MALAYSIA_SPEC.md`. Read that before changing any copy.
 
@@ -196,3 +235,48 @@ and `localise_my.py` asserts it is still present.
   Zealand and Australian pages still cite QS 2026 and are one edition stale.
 * **The 6% service tax** on private-institution tuition for international
   students took effect 1 July 2025 and is quoted in the chat's cost answer.
+
+## Google reviews ("What students say about Tutee Connect")
+
+The reviews section shows real Google reviews of **Tutee Connect, Virugambakkam, Chennai** (Place ID `ChIJOxwotmdnUjoR06L5SokJzKc`). They are fetched at run time, one request per page view, so new reviews appear without a rebuild.
+
+Shared files, identical in every country repository (France, Mauritius, Australia, Malaysia). Change one, then copy it to the others:
+
+- `netlify/functions/reviews.mjs`: serves `GET /api/reviews`.
+  - Calls Google Places API (New) Place Details server-side.
+  - Checks the business name and address before anything is shown.
+  - Returns the rating, the total review count and up to five reviews in Google's order (relevance).
+  - Every response is `Cache-Control: no-store`, so nothing is stored. `?place=<Place ID>` picks the listing; only IDs in `PLACES` are served.
+  - `GET /api/reviews?check=1` reports whether the key is set, never its value.
+- `assets/js/tc-reviews.js` and `assets/css/tc-reviews.css`: the shared component.
+  - It loads the data and draws the rating summary, the "Sorted by relevance" line and the "Read all reviews on Google Maps" link.
+  - It draws the stars, dates, author photo and profile link, the review links and "Read more".
+  - If the API is unavailable, it shows a plain Google Maps link instead.
+  - The page's own script draws the cards in its own design.
+
+The section is marked with `data-tc-reviews`, once per page. Its `data-place-id` attribute chooses the listing. For a branch page, add the branch's Place ID and expected name and address to `PLACES` in `reviews.mjs`, then set it on that page.
+
+**Setup (Netlify):**
+
+1. In Google Cloud, enable **Places API (New)** with billing on.
+2. Create an API key restricted to Places API (New).
+3. In Netlify, open **Site configuration → Environment variables** and add `GOOGLE_PLACES_API_KEY`. Alternatively, add it once at team level and share it with these sites.
+4. Redeploy.
+
+Never put the key in the repository or in browser code.
+
+## Answer-engine text (AEO / GEO)
+
+Most sections are drawn by JavaScript, which AI crawlers (GPTBot, ClaudeBot, PerplexityBot) don't run. The **Key facts**
+section above the FAQ holds the same facts in plain HTML: the at-a-glance table, nine **Quick answers**, and a collapsed
+"Read the full Malaysia guide as text" (regions, pillars, Student Pass pages, funding, top universities, bento FAQ).
+
+- The Quick answers, the guide and the `FAQPage` JSON-LD are generated by `node scripts/aeo-build.mjs` from
+  `scripts/aeo-content.json`, `assets/js/sections-data.js`, `assets/js/svc-data.js`, `assets/js/fund-reel.js` and the
+  bento FAQ's JSON. Run it after editing any of those (`--check` reports drift). The Netlify build runs it too.
+- Each Quick answer's `lead` must be a standalone 40–60-word answer; the script warns otherwise.
+- `<head>` carries five JSON-LD blocks: organisation (both offices), FAQPage, HowTo, Service and BreadcrumbList. The
+  organisation block needs the site address, so it sits in a `seo:abs` comment until the build fills it in.
+- **Canonical:** defaults to this site's own address. Set `CANONICAL_URL` in Netlify (for example
+  `https://www.tuteeconnect.com/study-in-malaysia`) only once that URL serves this page.
+- Update `article:modified_time` (and `dateModified` in the WebPage JSON-LD) when the facts change.

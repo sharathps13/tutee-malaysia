@@ -22,7 +22,7 @@
 .nav-logo .nl-word { flex: none; display: block; height: var(--lh); width: 108px; margin: 0 0 0 12px; border-radius: 0;
   opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity .35s var(--e), clip-path .55s var(--e); }
 .nav-logo:hover .nl-plate { box-shadow: 0 0 0 6px rgba(47,227,180,.16), 0 0 28px -4px rgba(47,227,180,.75), 0 10px 22px -12px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.9); }
-.nav-logo:focus-visible { outline: none; }
+.nav .nav-logo:focus-visible { outline: none; }
 .nav-logo:focus-visible .nl-plate { outline: 2px solid var(--sun); outline-offset: 3px; }
 
 /* the white bar */

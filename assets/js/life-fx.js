@@ -101,7 +101,7 @@
       }).join('') + '</div>';
     var stage = $('.fy-stage', root), imgs = $$('.fy-img', root), groups = $$('.fy-g', root), tabs = $$('.fy-tabs button', root), months = $$('.fy-m', root);
     var whenEl = $('.fy-when', root), nameEl = $('.fy-name', root), textEl = $('.fy-text', root), nextEl = $('.fy-next', root), countEl = $('.fy-count', root);
-    var cur = -1, z = 1, timer = 0, manualUntil = 0, inView = false, hold = false, HOLD = 6000;
+    var cur = -1, z = 1, timer = 0, manualUntil = 0, inView = false, hold = false, keyHold = false, HOLD = 6000;
     function fill(i) {
       var f = FEST[i], b = badge(f);
       whenEl.textContent = f.when; nameEl.innerHTML = f.name.split(' ').map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' '); textEl.textContent = f.text;
@@ -130,7 +130,7 @@
     }
     function schedule() {
       clearTimeout(timer); tabs.forEach(function (t) { t.classList.remove('run'); });
-      if (reduce || !inView || hold) return;
+      if (reduce || !inView || hold || keyHold) return;
       var wait = Math.max(HOLD, manualUntil - Date.now());
       if (wait === HOLD) { void tabs[cur].offsetWidth; tabs[cur].classList.add('run'); }
       timer = setTimeout(function () { show((cur + 1) % N); }, wait);
@@ -142,6 +142,9 @@
     }); });
     root.addEventListener('pointerenter', function () { hold = true; clearTimeout(timer); tabs.forEach(function (t) { t.classList.remove('run'); }); });
     root.addEventListener('pointerleave', function () { hold = false; schedule(); });
+    // keyboard focus on the festival tabs holds the current festival too (a mouse click never sets this)
+    root.addEventListener('focusin', function (ev) { if (ev.target.matches(':focus-visible')) { keyHold = true; clearTimeout(timer); tabs.forEach(function (t) { t.classList.remove('run'); }); } });
+    root.addEventListener('focusout', function (ev) { if (keyHold && !root.contains(ev.relatedTarget)) { keyHold = false; schedule(); } });
     // start on whatever comes next in the year
     show(Math.max(0, FEST.findIndex(function (f) { return f.k === nextK[0]; })));
     if ('IntersectionObserver' in window) {

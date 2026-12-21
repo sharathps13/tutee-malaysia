@@ -41,23 +41,25 @@
   var CH = [
     { name: 'Scholarships', k: '01 · Merit awards, bursaries and grants', img: 'fund-1', title: 'Scholarships that can cover *part or all of tuition.*',
       p: 'We match strong profiles to institutional scholarships, and coach you through the essays that win them.',
-      pts: ['Merit and need-based awards', 'Essay and interview coaching', 'Deadlines tracked for you'], ptAt: [118, 132, 146],
+      pts: ['Merit and need-based awards', 'Essay and interview coaching', 'Deadlines tracked for you'], ptAt: [118, 132, 146], cta: 'Check My Scholarship Eligibility',
       vis: '<div class="frl-card frl-bill"><div class="frl-ch"><b>Tuition, per year</b><small>Public university</small></div>' +
         '<div class="frl-row"><span>Tuition</span><b>from RM 14,000</b></div><div class="frl-row"><span>Applied for</span><b>Institutional scholarship</b></div><div class="frl-row"><span>Essay coaching</span><b class="frl-ok">' + ico('check') + 'Done</b></div>' +
         '<div class="frl-pay"><div class="frl-pay-l"><span>You pay</span><b data-pay-l>All of it</b></div><div class="frl-bar"><i class="frl-bar-cov"></i><i class="frl-bar-you"></i></div></div>' +
         '<span class="frl-stamp">Scholarship<small>awarded</small></span></div>' },
     { name: 'Education loans', k: '02 · With or without collateral', img: 'fund-2', title: 'Loans for tuition *and living costs.*',
       p: 'Direct tie-ups with national banks and private lenders, with the paperwork handled alongside your offer letter.',
-      pts: ['Collateral and non-collateral', 'Tuition plus living costs', '10 lending partners'], ptAt: [60, 112, 168],
+      pts: ['Collateral and non-collateral', 'Tuition plus living costs', '10 lending partners'], ptAt: [40, 64, 84], cta: 'Compare My Loan Options',
+      // TODO (counselling team): confirm that every lender below (and in the lending-partner strip, assets/js/lenders.js)
+      // funds study at Malaysian campuses. The brief mentions 11 lenders; the page lists these 10.
       vis: '<div class="frl-card frl-loan"><div class="frl-ch"><b>Your loan plan</b><small>Arranged before you fly</small></div>' +
         '<div class="frl-tg"><span class="frl-sw" data-sw="0"><i></i>Collateral</span><span class="frl-sw" data-sw="1"><i></i>Non-collateral</span></div>' +
         '<div class="frl-stack"><div class="frl-seg frl-seg-a"><i></i><span>Tuition</span></div><div class="frl-seg frl-seg-b"><i></i><span>Accommodation and living</span></div></div>' +
-        '<div class="frl-lenders"><div class="frl-lh"><b data-lend>0</b><span>lending partners</span></div><div class="frl-logos">' +
+        '<div class="frl-lenders"><div class="frl-lh"><b data-lend>10</b><span>lending partners</span><em>Covers tuition, accommodation and living costs</em></div><div class="frl-logos">' +
         ['auxilo.jpg', 'avanse.jpg', 'axis.jpg', 'hdfc-credila.jpg', 'icici.png', 'idfc.jpg', 'incred.jpg', 'mpower.jpg', 'prodigy.jpg', 'union.jpg'].map(function (f) { return '<span><img src="' + L + f + '" alt="" loading="lazy" decoding="async"></span>'; }).join('') +
         '</div></div></div>' },
     { name: 'Vacation work', k: '03 · Earning in Malaysia, the real rules', img: 'fund-3', title: 'Work the breaks, *not the term.*',
       p: 'In semester breaks longer than seven days you may work, with prior Immigration Department approval that your institution applies for.',
-      pts: ['Up to 20 hours a week in breaks', 'Approved sectors only', 'Your institution applies for permission'], ptAt: [140, 160, 180],
+      pts: ['Up to 20 hours a week in breaks', 'Approved sectors only', 'Your institution applies for permission'], ptAt: [140, 160, 180], cta: 'Estimate My Malaysia Living Budget',
       vis: '<div class="frl-card frl-work"><div class="frl-ch"><b>Your year</b><small>Term and semester break</small></div>' +
         '<div class="frl-cal">' + Array.apply(null, Array(16)).map(function (x, i) { return '<i class="' + (i < 12 ? 'is-term' : 'is-break') + '"></i>'; }).join('') + '<b class="frl-cur"></b></div>' +
         '<div class="frl-cal-l"><span>Term</span><span>Break, 7+ days</span></div>' +
@@ -79,7 +81,8 @@
       '<div class="frl-scenes">' + CH.map(function (c, i) {
         return '<div class="frl-scene" data-s="' + i + '"' + (i ? ' aria-hidden="true"' : '') + '><div class="frl-copy"><span class="frl-k">' + esc(c.k) + '</span>' +
           '<h3 class="frl-t">' + words(c.title).map(function (w) { return '<span class="frl-w' + (w.em ? ' frl-em' : '') + '">' + esc(w.t) + '</span>'; }).join(' ') + '</h3>' +
-          '<p class="frl-p">' + esc(c.p) + '</p><ul class="frl-pts">' + c.pts.map(function (p) { return '<li>' + ico('check') + esc(p) + '</li>'; }).join('') + '</ul></div>' +
+          '<p class="frl-p">' + esc(c.p) + '</p><ul class="frl-pts">' + c.pts.map(function (p) { return '<li>' + ico('check') + esc(p) + '</li>'; }).join('') + '</ul>' +
+          (c.cta ? '<a class="frl-cta" href="#plan-form">' + esc(c.cta) + ' <span aria-hidden="true">→</span></a>' : '') + '</div>' +
           '<div class="frl-vis">' + c.vis + '</div></div>';
       }).join('') + '</div>' +
       '<div class="frl-top" aria-hidden="true"><span class="frl-live"><i></i>Funding</span><span class="frl-chn" data-chn>01 / 03</span></div>' +
@@ -99,7 +102,7 @@
   var player = $('.frl-player'), scenes = $$('.frl-scene'), bgs = $$('.frl-bgs img'), segs = $$('.frl-segp i'), chaps = $$('.frl-chaps button'), chp = $$('.frl-chp i');
   var ppB = $('[data-pp]'), timeEl = $('[data-time]'), seek = $('[data-seek]'), chn = $('[data-chn]'), big = $('.frl-big');
   var S = scenes.map(function (sc, i) {
-    return { root: sc, k: $('.frl-k', sc), w: $$('.frl-w', sc), em: $$('.frl-em', sc), p: $('.frl-p', sc), pts: $$('.frl-pts li', sc), card: $('.frl-card', sc), rows: $$('.frl-row, .frl-ch', sc), stamp: $('.frl-stamp', sc),
+    return { root: sc, cta: $('.frl-cta', sc), k: $('.frl-k', sc), w: $$('.frl-w', sc), em: $$('.frl-em', sc), p: $('.frl-p', sc), pts: $$('.frl-pts li', sc), card: $('.frl-card', sc), rows: $$('.frl-row, .frl-ch', sc), stamp: $('.frl-stamp', sc),
       payL: $('[data-pay-l]', sc), you: $('.frl-bar-you', sc), cov: $('.frl-bar-cov', sc), pay: $('.frl-pay', sc),
       sw: $$('.frl-sw', sc), segA: $('.frl-seg-a i', sc), segB: $('.frl-seg-b i', sc), segs: $$('.frl-seg', sc), logos: $$('.frl-logos span', sc), lend: $('[data-lend]', sc), lh: $('.frl-lh', sc),
       cells: $$('.frl-cal i', sc), cur: $('.frl-cur', sc), pill: $('[data-pill]', sc), hrs: $('[data-hrs]', sc), meter: $('.frl-meter i', sc), hrsBox: $('.frl-hrs', sc), sec: $$('.frl-sec span', sc), calL: $('.frl-cal-l', sc) };
@@ -112,6 +115,7 @@
     s.w.forEach(function (w, k) { var a = 10 + k * 2.6, e = expo(H(f, a, a + 9)); set(w, e, 'translateY(' + r2((1 - e) * .5) + 'em)', { filter: e < 1 ? 'blur(' + r2((1 - e) * 6) + 'px)' : '' }); });
     var hl = expo(H(f, 52, 64)); s.em.forEach(function (w) { w.style.setProperty('--hl', r2(hl)); });
     var ep = expo(H(f, 36, 52)); set(s.p, ep, 'translateY(' + r2((1 - ep) * 14) + 'px)');
+    var ec = expo(H(f, 30, 44)); set(s.cta, ec, 'translateY(' + r2((1 - ec) * 10) + 'px)');
     s.pts.forEach(function (li, k) { var sp = spring(f - c.ptAt[k], CHIP); set(li, clamp01(sp * 1.4), 'translateY(' + r2((1 - sp) * 12) + 'px) scale(' + r2(.9 + .1 * sp) + ')'); li.classList.toggle('on', f >= c.ptAt[k] + 6); });
   }
   function cardIn(s, f) {
@@ -130,13 +134,13 @@
     },
     function (s, f) {   // loans
       cardIn(s, f);
-      s.sw.forEach(function (w, k) { var a = 44 + k * 14, e = expo(H(f, 30 + k * 6, 42 + k * 6)); set(w, e, 'translateY(' + r2((1 - e) * 10) + 'px)'); w.classList.toggle('on', f >= a); });
-      s.segs.forEach(function (g, k) { var e = expo(H(f, 64 + k * 4, 76 + k * 4)); set(g, e, ''); });
-      s.segA.style.transform = 'scaleX(' + r2(inout(H(f, 76, 100))) + ')'; s.segB.style.transform = 'scaleX(' + r2(inout(H(f, 100, 124))) + ')';
-      s.segs[0].classList.toggle('on', f >= 100); s.segs[1].classList.toggle('on', f >= 124);
-      var lh = expo(H(f, 124, 136)); set(s.lh, lh, 'translateY(' + r2((1 - lh) * 10) + 'px)');
-      s.logos.forEach(function (l, k) { var sp = spring(f - (130 + k * 3.5), POP); set(l, clamp01(sp * 1.6), 'scale(' + r2(.4 + .6 * sp) + ')'); });
-      s.lend.textContent = Math.round(10 * H(f, 130, 166));
+      s.sw.forEach(function (w, k) { var a = 26 + k * 8, e = expo(H(f, 18 + k * 4, 28 + k * 4)); set(w, e, 'translateY(' + r2((1 - e) * 10) + 'px)'); w.classList.toggle('on', f >= a); });
+      s.segs.forEach(function (g, k) { var e = expo(H(f, 26 + k * 4, 36 + k * 4)); set(g, e, ''); });
+      s.segA.style.transform = 'scaleX(' + r2(inout(H(f, 32, 52))) + ')'; s.segB.style.transform = 'scaleX(' + r2(inout(H(f, 46, 66))) + ')';
+      s.segs[0].classList.toggle('on', f >= 52); s.segs[1].classList.toggle('on', f >= 66);
+      var lh = expo(H(f, 40, 52)); set(s.lh, lh, 'translateY(' + r2((1 - lh) * 10) + 'px)');
+      s.logos.forEach(function (l, k) { var sp = spring(f - (46 + k * 2.5), POP); set(l, clamp01(sp * 1.6), 'scale(' + r2(.4 + .6 * sp) + ')'); });
+      s.lend.textContent = Math.round(10 * H(f, 44, 76));
     },
     function (s, f) {   // work
       cardIn(s, f);
@@ -201,7 +205,7 @@
   }
   function chapter(i) { seekTo(still ? i * LEN + LEN - 20 : i * LEN, true); }
   ppB.addEventListener('click', function (e) { e.stopPropagation(); setPlaying(!playing, true); });
-  $('.frl-scenes').addEventListener('click', function () { setPlaying(!playing, true); });
+  $('.frl-scenes').addEventListener('click', function (e) { if (e.target.closest('a')) return; setPlaying(!playing, true); });
   chaps.forEach(function (b, i) { b.addEventListener('click', function () { chapter(i); if (!still) setPlaying(true); }); });
   // seeking: click or drag along the chapter bar
   function seekAt(x) { var r = seek.getBoundingClientRect(); seekTo(clamp01((x - r.left) / r.width) * TOTAL, true); }

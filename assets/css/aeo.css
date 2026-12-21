@@ -1,0 +1,84 @@
+/* ---------- Key facts: the at-a-glance table, the Quick answers and the full guide as text ----------
+   Plain semantic HTML that answer engines and AI crawlers can read without JavaScript (see scripts/aeo-build.mjs).
+   Editorial cream, ink and Malaysian red, in the page's own serif and sans. */
+.facts { --accent: var(--red); --line: rgba(11, 16, 48, .12); position: relative; background: #F3EEE4; color: var(--ink); }
+.facts .lead { max-width: 52ch; }
+
+/* the table */
+.fx-table { overflow: hidden; border-radius: 28px; background: #fff; box-shadow: 0 1px 0 rgba(11,16,48,.06), 0 30px 60px -40px rgba(11,16,48,.45); }
+.fx-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.55; }
+.fx-table thead th { padding: 16px 28px; background: var(--navy); color: #fff; text-align: left; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.fx-table thead th + th { color: var(--sun); }
+.fx-table tbody tr + tr { border-top: 1px solid var(--line); }
+.fx-table tbody tr:nth-child(even) { background: rgba(243, 238, 228, .55); }
+.fx-table tbody th { width: 28%; padding: 20px 28px; text-align: left; vertical-align: top; font-family: var(--serif); font-size: 19px; font-weight: 480; line-height: 1.25; color: var(--navy); }
+.fx-table td { padding: 20px 28px 20px 0; vertical-align: top; color: rgba(11, 16, 48, .86); }
+.fx-table td em { font-style: normal; color: rgba(11, 16, 48, .6); }
+.fx-table td strong { font-weight: 800; color: var(--red); }
+
+/* Quick answers: heading on the left, the answers on the right */
+.qa-wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr); gap: 28px clamp(30px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); }
+.qa-side { align-self: start; position: sticky; top: 110px; }
+.qa-h { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(32px, 3.4vw, 52px); font-weight: 420; line-height: 1; letter-spacing: -.02em; }
+.qa-side p { margin: 0; max-width: 30ch; font-size: 16px; line-height: 1.6; opacity: .75; }
+.qa-list { border-top: 1px solid var(--line); }
+.qa { border-bottom: 1px solid var(--line); }
+.qa summary, .sx summary { display: flex; align-items: center; gap: 18px; cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker, .sx summary::-webkit-details-marker { display: none; }
+.qa summary { padding: 22px 4px; }
+.qa-q { flex: 1; margin: 0; font-family: var(--serif); font-size: clamp(19px, 1.55vw, 23px); font-weight: 460; line-height: 1.3; letter-spacing: -.005em; }
+.qa-ic { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .3s, transform .4s var(--ease); }
+.qa-ic::before, .qa-ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px; margin: -.9px 0 0 -6px; border-radius: 2px; background: currentColor; transition: transform .4s var(--ease); }
+.qa-ic::after { transform: rotate(90deg); }
+.qa[open] .qa-ic, .sx[open] > summary .qa-ic { background: var(--red); color: #fff; box-shadow: none; transform: rotate(180deg); }
+.qa[open] .qa-ic::after, .sx[open] > summary .qa-ic::after { transform: rotate(0deg); }
+.qa summary:hover .qa-q { color: var(--red); }
+.qa summary:focus-visible, .sx summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 8px; }
+.qa-a { padding: 0 60px 24px 4px; }
+.qa-a p { margin: 0 0 10px; font-size: 16px; line-height: 1.65; color: rgba(11, 16, 48, .78); max-width: 70ch; }
+.qa-a .qa-lead { font-size: 17px; color: var(--ink); }
+.qa-more { margin: 34px 0 0; text-align: center; font-size: 16px; line-height: 1.6; }
+.qa-more a { display: inline-flex; align-items: center; gap: .35em; font-weight: 800; color: var(--red); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+
+/* the full guide: one quiet toggle, readable columns inside */
+.sx { margin-top: clamp(40px, 5vw, 64px); border-radius: 22px; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px var(--line); }
+.sx summary { padding: 20px 24px; flex-wrap: wrap; }
+.sx-t { font-weight: 800; font-size: 16px; }
+.sx summary small { flex: 1; min-width: 200px; font-size: 14px; opacity: .65; }
+.sx-body { columns: 2 380px; column-gap: 56px; padding: 6px 28px 28px; font-size: 15px; line-height: 1.6; color: rgba(11, 16, 48, .82); }
+.sx-g { break-inside: avoid-column; margin-bottom: 26px; }
+.sx-g h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 480; line-height: 1.2; color: var(--navy); }
+.sx-g dl { margin: 0; }
+.sx-g dt { margin-top: 10px; font-weight: 800; color: var(--ink); }
+.sx-g dt span { font-weight: 600; opacity: .6; }
+.sx-g dd { margin: 2px 0 0; }
+.sx-g ol { margin: 0; padding-left: 1.3em; }
+.sx-g li { margin-top: 8px; }
+.sx-g li b { color: var(--ink); }
+
+/* the form card: offices and the Malaysian bodies your file goes through */
+.pb-entity { max-width: 760px; margin: 34px auto 0; text-align: center; font-size: 15px; line-height: 1.65; opacity: .82; }
+.pb-entity b { font-weight: 800; color: var(--sun); }
+
+@media (max-width: 900px) {
+  .qa-wrap { grid-template-columns: minmax(0, 1fr); }
+  .qa-side { position: static; }
+}
+@media (max-width: 760px) {
+  .fx-table { border-radius: 20px; }
+  .fx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fx-table table, .fx-table tbody, .fx-table tr, .fx-table th, .fx-table td { display: block; width: auto; }
+  .fx-table tbody tr { padding: 16px 18px; }
+  .fx-table tbody th { width: auto; padding: 0 0 4px; font-size: 17px; }
+  .fx-table td { padding: 0; font-size: 15px; }
+  .qa summary { padding: 18px 2px; gap: 14px; }
+  .qa-q { font-size: 17.5px; }
+  .qa-ic { width: 30px; height: 30px; }
+  .qa-a { padding: 0 2px 20px; }
+  .qa-a p { font-size: 15px; }
+  .qa-a .qa-lead { font-size: 15.5px; }
+  .qa-more { font-size: 15px; }
+  .sx summary { padding: 16px 18px; }
+  .sx-body { padding: 4px 18px 20px; font-size: 14.5px; }
+  .pb-entity { font-size: 14px; margin-top: 26px; }
+}

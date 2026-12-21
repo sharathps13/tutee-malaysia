@@ -91,18 +91,18 @@
     var stamp = function (t, sub, col, round) { return '<span class="stamp' + (round ? ' stamp--round' : '') + '" style="--ink-c:' + (col || '#C8102E') + '">' + t + (sub ? '<small>' + sub + '</small>' : '') + '</span>'; };
     switch (k) {
       case 0: return head('TC', 'Tutee Connect', 'Profile assessment', 'TC/MY/2027<br>Page 1', '#C8102E') +
-        '<div class="d-photo"></div><h4 class="d-title">Profile and shortlist</h4>' +
+        '<div class="d-photo"></div><h3 class="d-title">Profile and shortlist</h3>' +
         '<div class="d-row"><span>Passport valid 18+ months</span><span class="ok">✓</span></div><div class="d-row"><span>English test</span><b>IELTS 6.5</b></div><div class="d-row"><span>Academic record</span><span class="ok">✓</span></div><div class="d-row"><span>Shortlist</span><b>3 universities</b></div>' + lines([92, 70]) + sig('Counsellor') + stamp('Shortlisted', 'Tutee Connect');
       case 1: return head('U', 'Office of Admissions', 'Malaysian university', 'Ref. OL-2027-0412<br>Page 2') +
-        '<h4 class="d-title">Offer of admission</h4><p class="d-p">Dear applicant, we are pleased to offer you a place on the programme below, starting in the next intake.</p>' + lines([96, 88, 93, 60]) +
+        '<h3 class="d-title">Offer of admission</h3><p class="d-p">Dear applicant, we are pleased to offer you a place on the programme below, starting in the next intake.</p>' + lines([96, 88, 93, 60]) +
         '<div class="d-row"><span>Programme</span><b>BSc (Hons)</b></div><div class="d-row"><span>Duration</span><b>3 years</b></div>' + sig('Registrar') + stamp('Accepted', 'Place confirmed');
       case 2: return head('EM', 'Student Pass application', 'Submitted via EMGS', 'App. 27-118204<br>Page 3', '#0E5C5A') +
-        '<h4 class="d-title">Application filed</h4>' + lines([90, 76]) +
+        '<h3 class="d-title">Application filed</h3>' + lines([90, 76]) +
         '<div class="d-row"><span>Institution</span><b>Submitted</b></div><div class="d-row"><span>Medical screening</span><span class="ok">Booked</span></div><div class="d-row"><span>Fees</span><span class="ok">Paid</span></div><div class="d-row"><span>Documents</span><b>12 of 12</b></div>' + lines([84, 66, 72]) + stamp('Submitted', '', '#1B4FA0');
       case 3: return head('VAL', 'Visa Approval Letter', 'eVAL · Student Pass', 'VAL 2027 / 55301<br>Page 4', '#0A1A5C') +
-        '<h4 class="d-title">Approved to travel</h4><p class="d-p">The holder may enter Malaysia to take up the Student Pass. Present this letter on arrival.</p>' + lines([94, 80, 88]) + '<div class="d-bar"></div>' + stamp('Approved', 'eVAL issued');
+        '<h3 class="d-title">Approved to travel</h3><p class="d-p">The holder may enter Malaysia to take up the Student Pass. Present this letter on arrival.</p>' + lines([94, 80, 88]) + '<div class="d-bar"></div>' + stamp('Approved', 'eVAL issued');
       case 4: return head('MY', 'Passport · Visas', 'Arrival in Malaysia', 'Page 5', '#6B1F7A') +
-        '<h4 class="d-title">Selamat datang</h4>' + lines([88, 60]) +
+        '<h3 class="d-title">Selamat datang</h3>' + lines([88, 60]) +
         '<div class="d-row"><span>Airport collection</span><span class="ok">✓</span></div><div class="d-row"><span>Sticker on passport</span><span class="ok">✓</span></div><div class="d-row"><span>SIM card and bank</span><span class="ok">✓</span></div>' + stamp('KLIA<br>Entry', '2027', '#5A2A9A', true);
       case 5: return head('GP', 'Graduate Pass', '12 months after your degree', 'GP-2030<br>Page 6', '#0F7B5F') +
         '<div class="d-card" style="--dc:#0F7B5F"><span class="d-photo"></span><span><small>Pass type</small><b>Graduate Pass</b><small>Validity · 12 months</small></span></div>' + lines([92, 78, 64]) + stamp('Granted', '12 months', '#0F7B5F');
@@ -124,7 +124,9 @@
       $('[data-' + kind + '-k]', root).textContent = head + ' ' + pad(i + 1) + ' of 07 · ' + s.tag;
       $('[data-' + kind + '-t]', root).textContent = s.title;
       $('[data-' + kind + '-x]', root).textContent = s.text;
-      $('[data-' + kind + '-note]', root).textContent = s.note || '';
+      var noteEl = $('[data-' + kind + '-note]', root); noteEl.textContent = s.note || '';
+      // a page can carry a link to the free-evaluation form (page 07: the visa and career route)
+      if (s.cta) { var a = document.createElement('a'); a.className = 'fl-cta'; a.href = '#plan-form'; a.innerHTML = s.cta.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + ' <span aria-hidden="true">→</span>'; if (s.note) noteEl.appendChild(document.createTextNode(' ')); noteEl.appendChild(a); }
     };
     if (reduce) return set();
     var els = $$('[data-' + kind + '-k], [data-' + kind + '-t], [data-' + kind + '-x], [data-' + kind + '-note]', root);
@@ -152,7 +154,7 @@
     }
     /* photo strip + tabs */
     var ph = $('[data-fl-ph]', root);
-    ph.insertAdjacentHTML('afterbegin', steps.map(function (s, k) { return '<img src="' + P + s.img + '.jpg" alt="' + esc(s.alt || '') + '"' + (k ? ' loading="lazy"' : '') + '>'; }).join(''));
+    ph.insertAdjacentHTML('afterbegin', steps.map(function (s, k) { return '<img src="' + P + s.img + '.jpg" alt="' + esc(s.alt || '') + '" loading="lazy">'; }).join(''));
     var phs = $$('img', ph);
     tabsEl.innerHTML = steps.map(function (s, k) { return '<li><button type="button" data-k="' + k + '"><b>' + pad(k + 1) + '</b><small>' + esc(s.tag) + '</small><span>' + esc(s.title) + '</span><i aria-hidden="true"></i></button></li>'; }).join('');
     var tabs = $$('button', tabsEl);

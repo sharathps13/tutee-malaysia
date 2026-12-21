@@ -17,7 +17,7 @@
   var bar = document.createElement('div'); bar.className = 'mbar'; bar.setAttribute('data-mbar', '');
   bar.innerHTML =
     '<button type="button" class="mbar-ai" data-mbar-ai aria-label="Ask Tutee Connect AI"><span class="mbar-orb" aria-hidden="true">' + spark + '</span><span class="mbar-ai-l">Ask AI</span></button>' +
-    '<a class="mbar-cta" href="#begin">Free evaluation <span aria-hidden="true">→</span></a>' +
+    '<a class="mbar-cta" href="#plan-form">Free evaluation <span aria-hidden="true">→</span></a>' +
     '<a class="mbar-wa" href="' + waHref + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">' + waSvg + '</a>';
   document.body.appendChild(bar);
   bar.querySelector('[data-mbar-ai]').addEventListener('click', function () { if (window.TanyaAI) window.TanyaAI.open(); });

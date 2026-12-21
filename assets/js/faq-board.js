@@ -34,6 +34,8 @@
     ['Postgraduates can bring family', 'Undergraduates: 17 countries', 'India is not on that list'],
     ['Housing near your campus', 'Pre-departure briefing', 'First-week help with banking']
   ];
+  // the answers where people most often want a person next: 02 Student Pass, 04 cost, 06 Graduate Pass, 07 family
+  var TALK = { 1: true, 3: true, 5: true, 6: true };
   var board = root.querySelector('[data-fq-board]'), q = root.querySelector('[data-fq-q]'), catsEl = root.querySelector('[data-fq-cats]'), empty = root.querySelector('[data-fq-empty]');
 
   catsEl.innerHTML = '<button type="button" class="on" data-c="all" aria-pressed="true">All</button>' + Object.keys(CATS).map(function (k) { return '<button type="button" data-c="' + k + '" aria-pressed="false" style="--c1:' + CATS[k].c1 + ';--c2:' + CATS[k].c2 + '"><i></i>' + esc(CATS[k].name) + '</button>'; }).join('');
@@ -49,7 +51,8 @@
           '<span class="fq-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>' +
         '</button>' +
         '<div class="fq-a" id="' + id + '" role="region" aria-label="Answer" hidden><p>' + esc(d.a).split(' ').map(function (w) { return '<span class="fq-w">' + w + '</span>'; }).join(' ') + '</p>' +
-          '<div class="fq-acts"><button type="button" class="fq-askai" data-follow><span class="fq-spark" aria-hidden="true"></span>Ask the AI a follow-up</button><button type="button" class="fq-close">Close</button></div></div>' +
+          '<div class="fq-acts"><button type="button" class="fq-askai" data-follow><span class="fq-spark" aria-hidden="true"></span>Ask the AI a follow-up</button>' +
+            (TALK[i] ? '<a class="fq-talk" href="#plan-form">Talk to a Malaysia Counsellor <span aria-hidden="true">→</span></a>' : '') + '<button type="button" class="fq-close">Close</button></div></div>' +
       '</div></article>';
   }).join('');
   var tiles = [].slice.call(board.children);

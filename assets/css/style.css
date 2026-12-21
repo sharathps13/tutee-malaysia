@@ -28,6 +28,9 @@ ol, ul { padding: 0; list-style: none; }
 ::selection { background: var(--sun); color: var(--navy); }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* skip link: out of the flow and clipped to 1px until it has keyboard focus, then shown over the top-left corner */
+.skip-link { position: fixed; left: 12px; top: 12px; z-index: 10000; padding: 12px 18px; border-radius: 12px; background: var(--sun); color: var(--navy); font: 700 15px/1.2 var(--sans); text-decoration: none; }
+.skip-link:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .wrap { width: 100%; max-width: calc(var(--max) + var(--pad) * 2); margin: 0 auto; padding-inline: var(--pad); }
 
 /* ---------- colour wash: sections become transparent and the wash morphs between their colours ---------- */

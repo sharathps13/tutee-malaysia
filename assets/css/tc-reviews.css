@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Tutee Connect · Google reviews (shared component) — pairs with tc-reviews.js
+   SHARED FILE: the same copy lives in every country repository.
+   Only the shared bits live here (summary row, stars, avatar, Read more,
+   attribution). Each page keeps its own card design and sets these to match:
+     --tcr-ink     text colour of the summary row      (default: inherit)
+     --tcr-muted   secondary text                      (default: currentColor at 70%)
+     --tcr-accent  links                               (default: inherit)
+     --tcr-star    filled star colour                  (default: Google's #fbbc04)
+     --tcr-lines   lines shown before "Read more"      (default: 6)
+   ========================================================================== */
+[data-tc-reviews] { --tcr-star: #fbbc04; }
+.tcr-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin: 0 0 1.4rem; color: var(--tcr-ink, inherit); }
+.tcr-summary:empty { display: none; }
+.tcr-score { display: inline-flex; align-items: center; gap: .55rem; }
+.tcr-score > b { font-size: 1.9em; font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tcr-count { font-weight: 700; opacity: .85; }
+.tcr-line { margin: 0; font-size: .9em; color: var(--tcr-muted, inherit); opacity: .85; }
+.tcr-gm { font-family: Roboto, Arial, sans-serif; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+.tcr-all, .tcr-link { color: var(--tcr-accent, inherit); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.tcr-all:hover, .tcr-link:hover { text-decoration-thickness: 2.5px; }
+.tcr-link { font-size: .85em; }
+
+.tcr-stars { display: inline-flex; gap: 1px; vertical-align: middle; line-height: 0; }
+.tcr-star { position: relative; display: inline-block; width: 1em; height: 1em; }
+.tcr-star svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: rgba(128, 128, 128, .35); }
+.tcr-star::after { content: ""; position: absolute; inset: 0; width: var(--f, 0%); overflow: hidden; background: var(--tcr-star); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E") 0 0 / 1em 1em no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E") 0 0 / 1em 1em no-repeat; }
+
+.tcr-av { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; font-weight: 800; text-decoration: none; }
+.tcr-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tcr-name { font-weight: 700; color: inherit; text-decoration: none; }
+a.tcr-name:hover { text-decoration: underline; text-underline-offset: 2px; }
+.tcr-date { font-size: .85em; opacity: .75; }
+
+.tcr-text.is-clamped:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--tcr-lines, 6); overflow: hidden; }
+.tcr-more { display: inline-flex; align-items: center; margin: .35rem 0 0; padding: .3rem 0; border: 0; background: none; color: var(--tcr-accent, inherit); font: inherit; font-weight: 800; font-size: .9em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tcr-more:focus-visible, .tcr-all:focus-visible, .tcr-link:focus-visible, .tcr-name:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }

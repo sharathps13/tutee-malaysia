@@ -95,7 +95,7 @@
   var facts = function () { var t = '--:--'; try { t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit' }); } catch (e) { /* keep */ } return [C.total + ' institutions', 'Kuala Lumpur ' + t, 'Tap to search']; };
   var fi = 0;
   function cycle() {
-    if (island.classList.contains('open')) return;
+    if (island.classList.contains('open') || !C.motion) return;   // reduced motion: the pill keeps its first fact
     fi = (fi + 1) % 3; var txt = facts()[fi];
     if (M) gsap.to(pillText, { yPercent: -120, opacity: 0, duration: .25, ease: 'power2.in', onComplete: function () { pillText.textContent = txt; gsap.fromTo(pillText, { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .35, ease: 'back.out(2)' }); } }); else pillText.textContent = txt;
   }

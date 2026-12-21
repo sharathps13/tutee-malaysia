@@ -3,12 +3,12 @@
 (function () {
   if (window.gsap) window.gsap.registerPlugin.apply(window.gsap, ['ScrollTrigger', 'Flip', 'SplitText', 'DrawSVGPlugin', 'MotionPathPlugin', 'ScrambleTextPlugin', 'CustomEase'].map(function (n) { return window[n]; }).filter(Boolean));
   var STEPS = [
-    { k: 'name', q: 'Hi! What should we call you?', type: 'text', ph: 'Your full name', ac: 'name', short: 'Name' },
-    { k: 'email', q: 'Nice to meet you, {first}. Your email?', type: 'email', ph: 'you@example.com', ac: 'email', short: 'Email' },
-    { k: 'phone', q: 'Best number to call you on?', type: 'phone', short: 'Phone' },
+    { k: 'name', q: 'Hi! What should we call you?', type: 'text', ph: 'Your full name', ac: 'name', short: 'Name', max: 120 },
+    { k: 'email', q: 'Nice to meet you, {first}. Your email?', type: 'email', ph: 'you@example.com', ac: 'email', short: 'Email', max: 200 },
+    { k: 'phone', q: 'Best number to call you on?', type: 'phone', short: 'Phone', max: 20 },
     { k: 'study_level', q: 'What do you want to study?', type: 'choice', short: 'Study level', opts: ['Undergraduate degree', 'Master\'s / MBA', 'PhD', 'Foundation / Diploma', 'Not sure yet'] },
-    { k: 'intake', q: 'When would you like to start?', type: 'choice', short: 'Intake', opts: ['February / March 2027', 'September / October 2027', '2028', 'Not sure yet'] },
-    { k: 'message', q: 'Anything we should know?', type: 'textarea', ph: 'Course, marks, budget, previous refusals…', optional: true, short: 'Notes' }
+    { k: 'intake', q: 'When would you like to start?', type: 'choice', short: 'Intake', opts: ['2027', '2028', 'Not sure yet'] },
+    { k: 'message', q: 'Anything we should know?', type: 'textarea', ph: 'Course, marks, budget, previous refusals…', optional: true, short: 'Notes', max: 300 }
   ];
   var CODES = [['+91', 'IN'], ['+971', 'AE'], ['+60', 'MY'], ['+94', 'LK'], ['+880', 'BD'], ['+977', 'NP'], ['+92', 'PK'], ['+966', 'SA'], ['+974', 'QA'], ['+968', 'OM'], ['+965', 'KW'], ['+973', 'BH'], ['+65', 'SG'], ['+44', 'GB'], ['+1', 'US']];
   // the live page keeps its full list of country codes in a template; fall back to the short list
@@ -30,29 +30,30 @@
     return String(s[step.k] || '').trim();
   }
   // one control per question; onChange fires on every edit, onPick when a choice is tapped
+  // maxlength follows the enquiry function's limits (name 120, email 200, notes kept to 300 characters)
   function control(step, s, onChange, onPick) {
     var w = document.createElement('div'); w.className = 'ev-ctl ev-' + step.type;
     if (step.type === 'text' || step.type === 'email') {
-      w.innerHTML = '<input class="ev-in" type="' + (step.type === 'email' ? 'email' : 'text') + '" autocomplete="' + step.ac + '" placeholder="' + esc(step.ph) + '" aria-label="' + esc(step.short) + '">';
+      w.innerHTML = '<input class="ev-in" type="' + (step.type === 'email' ? 'email' : 'text') + '" autocomplete="' + step.ac + '" maxlength="' + step.max + '" aria-required="true" placeholder="' + esc(step.ph) + '" aria-label="' + esc(step.short) + '">';
       var i = w.firstChild; i.value = s[step.k]; i.addEventListener('input', function () { s[step.k] = i.value; onChange && onChange(step); });
     } else if (step.type === 'phone') {
-      w.innerHTML = '<select class="ev-cc" aria-label="Country code">' + ccOptions() + '</select><input class="ev-in" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" aria-label="Phone number">';
+      w.innerHTML = '<select class="ev-cc" autocomplete="tel-country-code" aria-label="Country code">' + ccOptions() + '</select><input class="ev-in" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="' + step.max + '" aria-required="true" placeholder="Phone number" aria-label="Phone number">';
       var sel = w.querySelector('select'), ph = w.querySelector('input'); sel.value = s.country_code; ph.value = s.phone_number;
       sel.addEventListener('change', function () { s.country_code = sel.value; onChange && onChange(step); });
       ph.addEventListener('input', function () { s.phone_number = ph.value; onChange && onChange(step); });
     } else if (step.type === 'choice') {
-      w.setAttribute('role', 'radiogroup'); w.setAttribute('aria-label', step.short);
+      w.setAttribute('role', 'radiogroup'); w.setAttribute('aria-label', step.short); w.setAttribute('aria-required', 'true');
       w.innerHTML = step.opts.map(function (o, j) { return '<button type="button" class="ev-opt" role="radio" aria-checked="' + (s[step.k] === o) + '" data-v="' + esc(o) + '"><kbd>' + String.fromCharCode(65 + j) + '</kbd><span>' + esc(o) + '</span></button>'; }).join('');
       [].forEach.call(w.children, function (b) { b.addEventListener('click', function () { s[step.k] = b.getAttribute('data-v'); [].forEach.call(w.children, function (x) { x.setAttribute('aria-checked', String(x === b)); }); onChange && onChange(step); onPick && onPick(step, b); }); });
     } else {
-      w.innerHTML = '<textarea class="ev-in" rows="3" placeholder="' + esc(step.ph) + '" aria-label="' + esc(step.short) + '"></textarea>';
+      w.innerHTML = '<textarea class="ev-in" rows="3" maxlength="' + step.max + '" placeholder="' + esc(step.ph) + '" aria-label="' + esc(step.short) + '"></textarea>';
       var ta = w.firstChild; ta.value = s[step.k]; ta.addEventListener('input', function () { s[step.k] = ta.value; onChange && onChange(step); });
     }
     return w;
   }
   function focusIn(el) { var f = el.querySelector('input, textarea, .ev-opt[aria-checked="true"], .ev-opt'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 60); }
   // the payload the live form posts; this preview never sends it
-  function payload(s) { var d = { name: s.name.trim(), email: s.email.trim(), phone: s.country_code + ' ' + s.phone_number.trim(), study_level: s.study_level, intake: s.intake, destination: s.destination, subject: 'New Lead from Tutee Connect Landing Page!', from_name: 'Tutee Connect Notification System' }; if (s.message.trim()) d.message = s.message.trim(); return d; }
+  function payload(s) { var d = { name: s.name.trim(), email: s.email.trim(), phone: s.country_code + ' ' + s.phone_number.trim(), study_level: s.study_level, intake: s.intake, targetIntake: s.intake, destination: s.destination, subject: 'New Lead from Tutee Connect Landing Page!', from_name: 'Tutee Connect Notification System' }; if (s.message.trim()) d.message = s.message.trim(); return d; }
   // posts exactly what the old study-passport form posted
   var NO_SEND = 'We could not send that from here. Please message us on WhatsApp at +91 70109 02329 and a counsellor will take it from there.';
   function viaApi(d) {
@@ -140,6 +141,10 @@
     }
   }
 
+  /* a step's error is tied to its field for assistive tech: aria-describedby always, aria-invalid while the error shows */
+  function fields(body) { return body.querySelectorAll('.ev-in, [role="radiogroup"]'); }
+  function invalid(body, on) { [].forEach.call(fields(body), function (el) { if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }); }
+
   /* the steps: one open at a time; finished ones fold to a summary line */
   stepsEl.innerHTML = S.map(function (s, k) { return '<div class="pb-st" data-k="' + k + '"><button type="button" class="pb-st-h"><i>' + (k + 1) + '</i><span><b>' + esc(s.short) + (s.optional ? ' (optional)' : '') + '</b><small data-sum></small></span><em>Edit</em></button><div class="pb-st-b"></div></div>'; }).join('');
   var items = [].slice.call(stepsEl.children);
@@ -150,9 +155,10 @@
     cur = k; reached = Math.max(reached, k);
     items.forEach(function (it, j) { it.classList.toggle('on', j === k); var b = it.querySelector('.pb-st-b'); if (j !== k) b.innerHTML = ''; });
     var s = S[k], body = items[k].querySelector('.pb-st-b');
-    body.innerHTML = '<h3>' + E.q(s, st) + '</h3><div data-ctl></div><p class="ev-err" role="alert"></p><div class="pb-go"><button type="button" class="btn btn--sun btn--sm" data-next>' + (k === S.length - 1 ? 'Flip my pass' : 'Next') + ' <span aria-hidden="true">→</span></button>' + (k ? '<button type="button" class="btn btn--sm" style="background:#F1EDE4;color:var(--ink)" data-prev>Back</button>' : '') + '</div>';
-    var ctl = E.control(s, st, function () { body.querySelector('.ev-err').textContent = ''; live(); }, function (step, b) { if (M) gsap.fromTo(b, { scale: .9 }, { scale: 1, duration: .5, ease: 'elastic.out(1, .4)' }); setTimeout(next, 320); });
+    body.innerHTML = '<h3>' + E.q(s, st) + '</h3><div data-ctl></div><p class="ev-err" id="ev-err-' + k + '" role="alert"></p><div class="pb-go"><button type="button" class="btn btn--sun btn--sm" data-next>' + (k === S.length - 1 ? 'Flip my pass' : 'Next') + ' <span aria-hidden="true">→</span></button>' + (k ? '<button type="button" class="btn btn--sm" style="background:#F1EDE4;color:var(--ink)" data-prev>Back</button>' : '') + '</div>';
+    var ctl = E.control(s, st, function () { body.querySelector('.ev-err').textContent = ''; invalid(body, false); live(); }, function (step, b) { if (M) gsap.fromTo(b, { scale: .9 }, { scale: 1, duration: .5, ease: 'elastic.out(1, .4)' }); setTimeout(next, 320); });
     body.querySelector('[data-ctl]').replaceWith(ctl);
+    [].forEach.call(fields(body), function (el) { el.setAttribute('aria-describedby', 'ev-err-' + k); });
     body.querySelector('[data-next]').addEventListener('click', next);
     var pv = body.querySelector('[data-prev]'); if (pv) pv.addEventListener('click', function () { open(cur - 1); });
     summaries();
@@ -163,7 +169,7 @@
   function next() {
     if (phase !== 'form') return;
     var m = E.valid(S[cur], st), body = items[cur].querySelector('.pb-st-b');
-    if (m) { body.querySelector('.ev-err').textContent = m; if (M) gsap.fromTo(body.querySelector('.ev-ctl'), { x: -12 }, { x: 0, duration: .6, ease: 'elastic.out(1, .3)' }); return; }
+    if (m) { body.querySelector('.ev-err').textContent = m; invalid(body, true); if (M) gsap.fromTo(body.querySelector('.ev-ctl'), { x: -12 }, { x: 0, duration: .6, ease: 'elastic.out(1, .3)' }); return; }
     commit(cur);
     if (cur < S.length - 1) open(cur + 1); else finish();
   }
@@ -179,7 +185,7 @@
   function finish() {
     phase = 'review';
     var di = document.querySelector('[data-destination-input]'), dest = di && di.value && di.value !== 'General Malaysia Inquiry' ? di.value : '';
-    backF.innerHTML = '<h4>Ready for your counsellor</h4><dl>' + S.map(function (s) { return '<dt>' + esc(s.short) + '</dt><dd>' + esc(E.display(s, st) || (s.optional ? 'Skipped' : '—')) + '</dd>'; }).join('') + (dest ? '<dt>Destination</dt><dd>' + esc(dest) + '</dd>' : '') + '</dl>' + qr(st.name + st.email);
+    backF.innerHTML = '<h3>Ready for your counsellor</h3><dl>' + S.map(function (s) { return '<dt>' + esc(s.short) + '</dt><dd>' + esc(E.display(s, st) || (s.optional ? 'Skipped' : '—')) + '</dd>'; }).join('') + (dest ? '<dt>Destination</dt><dd>' + esc(dest) + '</dd>' : '') + '</dl>' + qr(st.name + st.email);
     var state = M && window.Flip ? Flip.getState(items) : null;
     items.forEach(function (it) { it.classList.remove('on'); it.querySelector('.pb-st-b').innerHTML = ''; }); cur = -1; summaries();
     var panel = document.createElement('div'); panel.className = 'pb-done'; panel.setAttribute('data-panel', '');
@@ -189,7 +195,9 @@
     if (M) { gsap.from(panel, { y: 30, opacity: 0, duration: .7, ease: 'expo.out', delay: .2 }); gsap.to(T, { flip: 180, duration: 1.2, ease: 'power3.inOut', onUpdate: apply }); } else { T.flip = 180; apply(); }
     panel.querySelector('[data-edit]').addEventListener('click', function () { panel.remove(); phase = 'form'; if (M) gsap.to(T, { flip: 0, duration: 1, ease: 'power3.inOut', onUpdate: apply }); else { T.flip = 0; apply(); } open(0); });
     var sb = panel.querySelector('[data-send]');
-    sb.addEventListener('click', function () { var er = panel.querySelector('.ev-err'); er.textContent = ''; sb.disabled = true; sb.textContent = 'Sealing…'; E.send(st).then(function (res) { if (res && res.success) { seal(panel); return; } sb.disabled = false; sb.textContent = 'Seal and send'; er.textContent = (res && res.message) || 'We could not send that. Please try again, or message us on WhatsApp.'; }); });
+    sb.addEventListener('click', function () { var er = panel.querySelector('.ev-err'); er.textContent = ''; sb.disabled = true; sb.textContent = 'Sealing…'; E.send(st).then(function (res) { if (res && res.success) { seal(panel); return; } sb.disabled = false; sb.textContent = 'Seal and send'; er.textContent = (res && res.message) || 'We could not send that. Please try again, or message us on WhatsApp.'; sb.focus({ preventScroll: true }); }); });
+    // the button that was pressed has gone with the steps: keep keyboard and screen-reader focus on the next action
+    setTimeout(function () { sb.focus({ preventScroll: true }); }, 60);
   }
   var envB = document.createElement('div'); envB.className = 'pb-envb'; envB.setAttribute('aria-hidden', 'true'); scene.insertBefore(envB, scene.firstChild);
   // the envelope is two layers around the card: the back (with the open flap) sits behind it; the front panel and the closed flap sit in front, so the pass disappears inside
@@ -203,6 +211,8 @@
       panel.innerHTML = '<h3>Sealed and sent.</h3><p>Terima kasih, ' + esc(E.first(st)) + '! A Malaysia counsellor will call you within one working day with a shortlist, a budget and a Student Pass plan.</p><div class="pb-go"><button type="button" class="btn btn--sun btn--sm" data-again>Build another pass</button></div>';
       if (M) gsap.from(panel.children, { y: 20, opacity: 0, duration: .6, stagger: .08, ease: 'expo.out' });
       panel.querySelector('[data-again]').addEventListener('click', reset);
+      // the send button was replaced: move focus to the confirmation so it is read out and the next Tab starts here
+      var done = panel.querySelector('h3'); done.tabIndex = -1; done.focus({ preventScroll: true });
     };
     if (!M) { finishUp(); return; }
     // open flap points up behind the card; the front flap starts folded flat at the top edge

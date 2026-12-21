@@ -7,10 +7,16 @@
  * identical, with one addition: the lead is also written to Supabase, which is
  * now the system of record.
  *
- * Deployed at /.netlify/functions/enquiry and exposed as POST /api/enquiry by
- * the redirect in netlify.toml. Shared byte-for-byte by every country site;
- * the canonical copy lives in _tooling/serverless/ and is pushed out by
- * _tooling/install_netlify.py — edit it there, never in a country folder.
+ * Exposed as POST /api/enquiry by the `config.path` export at the bottom of this
+ * file. A function with a custom path is NOT served at
+ * /.netlify/functions/enquiry, so netlify.toml must not redirect /api/enquiry
+ * there: that redirect sends every enquiry to a 404 (it broke the Malaysia form
+ * in production in November 2026). Any other spelling of the path, such as
+ * /API/enquiry, gets a 404 from the function itself (see isOtherSpelling).
+ * Shared byte-for-byte by every country site. The canonical copy lives in
+ * _tooling/serverless/ (not in this repository) and is pushed out by
+ * _tooling/install_netlify.py: make the same change there, or the next install
+ * puts the old copy back.
  *
  *   * No key of any kind is present in the frontend. RESEND_API_KEY and
  *     SUPABASE_SERVICE_ROLE_KEY live only in the Netlify environment, are never
@@ -315,6 +321,11 @@ const OK_MESSAGE = 'Profile submitted successfully! We will contact you soon.';
 export async function handle(rawBody, headers = {}) {
   const fields = parsePayload(rawBody);
 
+  // Honeypot: people never tick the hidden "botcheck" box. Answer as if it
+  // worked (nothing is stored or sent), so a bot can't tell it was caught. The
+  // France function does the same.
+  if (fields.botcheck) return { status: 200, payload: { success: true, message: OK_MESSAGE } };
+
   const problem = validate(fields);
   if (problem) return { status: 400, payload: { success: false, message: problem } };
 
@@ -392,8 +403,25 @@ function json(status, payload) {
   });
 }
 
+// Netlify sends every spelling of the path in `config` (below) to this function:
+// /API/enquiry, /api/enquiry/ and /api/%65nquiry all arrive here, and Netlify
+// doesn't document whether they share the rate-limit count with /api/enquiry.
+// The pages only ever use the exact path, so any other spelling gets a 404
+// before any work is done and can't be used to get around the limit. A path that
+// isn't a spelling of /api/enquiry at all is let through unchanged.
+const OWN_PATH = '/api/enquiry';
+export function isOtherSpelling(reqUrl) {
+  let path;
+  try { path = new URL(reqUrl).pathname; } catch { return false; }
+  if (path === OWN_PATH) return false;
+  let decoded = path;
+  try { decoded = decodeURIComponent(path); } catch { /* malformed escape: compare as is */ }
+  return decoded.toLowerCase().replace(/\/{2,}/g, '/').replace(/\/+$/, '') === OWN_PATH;
+}
+
 /** Netlify Functions v2 entry point. */
 export default async function (req) {
+  if (isOtherSpelling(req.url)) return json(404, { success: false, message: 'Not found.' });
   if (req.method === 'GET') return json(200, health());
 
   if (req.method !== 'POST') {
@@ -434,4 +462,12 @@ export default async function (req) {
   }
 }
 
-export const config = { path: '/api/enquiry' };
+// rateLimit: at most 10 requests a minute per visitor (Netlify answers 429
+// above that). A person sends one enquiry; this stops scripted floods of fake
+// leads into the inbox and the database. Netlify validates the rule at the end
+// of each deploy and lists it in the deploy log; an invalid rule doesn't fail
+// the deploy.
+export const config = {
+  path: '/api/enquiry',
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};

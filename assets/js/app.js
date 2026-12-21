@@ -33,7 +33,21 @@
     lenis.stop();
   }
   window.TClenis = lenis;
-  function jump(el) { if (lenis) lenis.scrollTo(el, { immediate: true, force: true }); else el.scrollIntoView(); if (ST) ST.update(); }
+  // a target's CSS scroll-margin-top keeps it clear of the fixed top bar (the lead form's #plan-form sets one)
+  var jumpGen = 0, userMoved = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { userMoved = true; }, { passive: true }); });
+  function jump(el) {
+    var off = -(parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    if (lenis) lenis.scrollTo(el, { offset: off, immediate: true, force: true }); else el.scrollIntoView();
+    if (ST) ST.update();
+    // after a long jump the sections above the target finish loading and change height, which moves the target;
+    // settle it back in place a few times unless the visitor has started scrolling
+    var gen = ++jumpGen; userMoved = false;
+    [250, 700, 1400].forEach(function (ms) { setTimeout(function () {
+      if (gen !== jumpGen || userMoved) return;
+      if (Math.abs(el.getBoundingClientRect().top + off) > 3) { if (lenis) lenis.scrollTo(el, { offset: off, immediate: true, force: true }); else el.scrollIntoView(); }
+    }, ms); });
+  }
 
   /* ---------- section state: nav theme, dock, live backgrounds ---------- */
   var wash = $('[data-wash]'), nav = $('[data-nav]'), prog = $('[data-prog]');
@@ -85,6 +99,7 @@
     var lastY = 0, heroEl = document.getElementById('home');
     /* a refresh (a card opening, a resize) measures the page from the top for a moment: the bar must not react to that */
     var navST = null;
+    if (dock) dock.inert = true;   // hidden until the first update says otherwise (see below)
     ST.addEventListener('refresh', function () { if (navST) navST.vars.onUpdate(navST); });
     navST = ST.create({ start: 0, end: 'max', onUpdate: function (st) {
       if (ST.isRefreshing) return;
@@ -93,7 +108,8 @@
       nav.classList.toggle('is-bar', !!heroEl && heroEl.getBoundingClientRect().bottom < 80);
       // the bar stays in place, as on the Finland page, so the logo's change into the white bar is always in view
       nav.classList.remove('hide');
-      if (dock) dock.classList.toggle('show', y > window.innerHeight * .6 && !menuOpen);
+      // while the dock waits below the screen its links stay out of the tab order and the accessibility tree
+      if (dock) { var dockOn = y > window.innerHeight * .6 && !menuOpen; dock.classList.toggle('show', dockOn); dock.inert = !dockOn; }
       lastY = y;
     } });
   } else if (dock) dock.classList.add('show');
@@ -146,18 +162,29 @@
   var curtain = $('[data-curtain]'), slats = $$('i', curtain), moving = false;
   function travel(target) {
     if (!motion) { jump(target); return; }
-    if (moving) return; moving = true;
-    var c = target.id === 'places' && placeColour ? placeColour : (target.getAttribute('data-bg') || '#0A1A5C');
+    if (moving) return;
+    // a target inside a section (the lead form's #plan-form) takes that section's colour and state
+    var sec = target.closest('.sec') || target;
+    // close by (within about two and a half screens): a smooth scroll; further away: the curtain, so the page
+    // never races through every scene on the way
+    var off = -(parseFloat(getComputedStyle(target).scrollMarginTop) || 0), dist = Math.abs(target.getBoundingClientRect().top + off);
+    if (lenis && dist < window.innerHeight * 2.5) { lenis.scrollTo(target, { offset: off, duration: Math.min(1.4, .6 + dist / window.innerHeight * .3), easing: function (x) { return 1 - Math.pow(1 - x, 3); } }); return; }
+    moving = true;
+    var c = sec.id === 'places' && placeColour ? placeColour : (sec.getAttribute('data-bg') || '#0A1A5C');
     gsap.set(slats, { backgroundColor: c, transformOrigin: 'bottom' });
     gsap.timeline({ onComplete: function () { moving = false; } })
       .to(slats, { scaleY: 1, duration: .5, ease: 'expo.in', stagger: .045 })
-      .add(function () { jump(target); activate(target); })
+      .add(function () { jump(target); activate(sec); })
       .set(slats, { transformOrigin: 'top' })
       .to(slats, { scaleY: 0, duration: .65, ease: 'expo.out', stagger: .045 }, '+=.05');
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    // the skip link keeps the browser's own jump, which also moves keyboard focus into <main>
+    var a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip-link')) return;
     var id = a.getAttribute('href'); if (id.length < 2) return;
+    // every call to action that points at the form lands on its heading (#plan-form); the dock and the menu keep
+    // their section link
+    if (id === '#begin' && !a.hasAttribute('data-dk') && !a.hasAttribute('data-mi') && document.getElementById('plan-form')) id = '#plan-form';
     var t = document.querySelector(id); if (!t) return;
     e.preventDefault();
     if (menuOpen) menu(false, function () { travel(t); }); else travel(t);
@@ -237,7 +264,7 @@
       var c = cards[i].el; plEl.textContent = c.getAttribute('data-place'); noEl.textContent = c.getAttribute('data-note');
       if (motion) gsap.fromTo([plEl, noEl], { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .05 });
     }
-    window.addEventListener('pointermove', function (e) { if (!on) return; try_ = (e.clientX / window.innerWidth - .5) * 16; trx = -(e.clientY / window.innerHeight - .5) * 10; }, { passive: true });
+    window.addEventListener('pointermove', function (e) { if (!on || reduce) return; try_ =(e.clientX / window.innerWidth - .5) * 16; trx = -(e.clientY / window.innerHeight - .5) * 10; }, { passive: true });
     /* the photos sit behind the page, so find the one under the pointer when the hero is clicked */
     hero.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
@@ -255,7 +282,7 @@
       mob = W < 760;
       if (motion) { drift += 85 * dt; sc += (y * 1.7 - sc) * .12; }
       rx += (trx - rx) * .05; ry += (try_ - ry) * .05;
-      world.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + (1 + q * .35).toFixed(3) + ')';
+      world.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + (1 + (reduce ? 0 : q * .35)).toFixed(3) + ')';
       fade.style.opacity = (Math.min(1, q * 1.15) * .97).toFixed(3);
       cap.style.opacity = (1 - clamp(0, 1, q * 2.5)).toFixed(3);
       var best = -1, bestZ = -1e9, s = mob ? .62 : 1;
@@ -1046,7 +1073,7 @@
     if (e.key !== 'selectedUniversity' || !e.newValue) return;
     setDestination(e.newValue);
     try { localStorage.removeItem('selectedUniversity'); } catch (x) { /* ignore */ }
-    var t = $('#begin'); if (t) travel(t);
+    var t = $('#plan-form') || $('#begin'); if (t) travel(t);
   });
   try { var picked = localStorage.getItem('selectedUniversity'); if (picked) { setDestination(picked); localStorage.removeItem('selectedUniversity'); } } catch (x) { /* storage unavailable */ }
 
@@ -1165,7 +1192,7 @@
     function frame(now) {
       if (!live) { raf = 0; return; }
       raf = requestAnimationFrame(frame);
-      var t = now / 1000;
+      var t = reduce ? 0 : now / 1000;   // reduced motion: the windows and the tower lights hold still
       gx += (mx - gx) * .18; gy += (my - gy) * .18; boost += (boostT - boost) * .08;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(bg, 0, 0);

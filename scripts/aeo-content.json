@@ -1,0 +1,50 @@
+{
+  "_about": "Source for the page's nine Quick answers. scripts/aeo-build.mjs writes them into index.html (the <details> list in the Key facts section) AND into the FAQPage JSON-LD in <head>, so the two always match. Edit here, then run: node scripts/aeo-build.mjs. 'lead' is the standalone direct answer and must be 40-60 words (the script checks); 'more' is the follow-up detail.",
+  "answers": [
+    {
+      "q": "How does the Malaysia Student Pass (EMGS) process work for Indian students?",
+      "lead": "For Indian students, the Malaysia Student Pass starts when your university applies on your behalf through Education Malaysia Global Services (EMGS) for an Electronic Visa Approval Letter (eVAL), which EMGS targets within 14 working days for a complete file, after which you obtain a Single Entry Visa (SEV) and fly to Malaysia.",
+      "more": "Before you land you submit the Malaysia Digital Arrival Card (MDAC). Within 7 days of arrival you complete the post-arrival medical screening, the Department of Immigration Malaysia endorses your Student Pass, and your i-Kad student card follows. There is no credibility interview, so allow 4–6 weeks in total and get every document right the first time."
+    },
+    {
+      "q": "How much does it cost to study in Malaysia, and does the 6% SST apply?",
+      "lead": "Studying in Malaysia costs from roughly RM 14,000 a year in tuition at local institutions, while UK and Australian branch campuses charge more than local universities but typically work out 50–60% cheaper in total than studying the same degree in the UK or Australia, before living costs that vary by city.",
+      "more": "Yes, the 6% Service Tax (SST) applies: private higher-education tuition and EMGS fees for international students are subject to SST, though on-campus housing is exempt. Your counsellor builds an exact MYR/INR budget for your offer, with SST included."
+    },
+    {
+      "q": "Are UK and Australian branch-campus degrees in Malaysia identical to the home campus?",
+      "lead": "Yes, MQA-accredited UK and Australian branch campuses in Malaysia, including Monash University Malaysia, the University of Nottingham Malaysia, the University of Southampton Malaysia, Curtin, Swinburne and Heriot-Watt, award the same degree parchment as their home campuses in the UK or Australia, because the degree is awarded by the home university itself.",
+      "more": "The total cost is typically 50–60% lower than studying at the home campus. We compare branch campuses side by side for your course, grades and budget."
+    },
+    {
+      "q": "Can Indian students work part-time in Malaysia while studying?",
+      "lead": "Yes, Indian students holding a Malaysia Student Pass can work part-time, but only during semester breaks or official holidays longer than 7 days, for up to 20 hours a week in approved sectors, and only after the Department of Immigration Malaysia approves an application that your university files for you.",
+      "more": "Work during regular teaching terms is not allowed. Approved sectors include restaurants, hotels, mini markets, petrol stations and jobs on campus."
+    },
+    {
+      "q": "Is the Duolingo English Test accepted for a Malaysia Student Pass?",
+      "lead": "No, the Duolingo English Test is not accepted for a Malaysia Student Pass, because Education Malaysia Global Services (EMGS) only recognises the English tests on its own list, such as IELTS, TOEFL iBT, PTE Academic, MUET, Cambridge English and ELS, even where an individual institution mentions Duolingo for admission.",
+      "more": "Sitting the wrong test can cost you an intake, so Tutee Connect checks your English qualification before you apply and books a test that EMGS accepts."
+    },
+    {
+      "q": "Can Indian graduates stay and work in Malaysia after graduation?",
+      "lead": "Yes, Indian graduates can stay and work in Malaysia either through an employer-sponsored Employment Pass, which requires a minimum basic salary of RM 5,000 a month, or through the 12-month Graduate Pass where they are eligible, a Long-Term Visit Pass that needs no employer sponsor.",
+      "more": "Indian eligibility for the Graduate Pass depends on periodic EMGS and Department of Immigration Malaysia authorisations, so Tutee Connect verifies the current rule before you build your post-study plan."
+    },
+    {
+      "q": "Can I bring my spouse or family on a Malaysia Student Pass?",
+      "lead": "Yes, if you are a postgraduate (Master's or PhD) student at an approved Malaysian institution, you can apply through Education Malaysia Global Services (EMGS) for a Dependant Pass for your spouse and children, and also for your parents and parents-in-law, alongside or after your own Student Pass application.",
+      "more": "Undergraduates are generally not eligible: only citizens of 17 listed countries may bring dependants, and India is not currently one of them. We prepare each family member's papers with your Student Pass file."
+    },
+    {
+      "q": "Are education loans available for studying in Malaysia from India?",
+      "lead": "Yes, Indian banks and NBFC lending partners offer both collateral and non-collateral education loans for studying in Malaysia, covering tuition, accommodation and living costs at MQA-accredited Malaysian universities and at UK and Australian branch campuses, with the loan file usually prepared alongside your offer letter and EMGS application.",
+      "more": "Tutee Connect compares the lenders you are eligible for among its lending partners and prepares your loan file at no extra fee."
+    },
+    {
+      "q": "How does Tutee Connect help students applying to Malaysia?",
+      "lead": "Tutee Connect helps students apply to Malaysia from counselling offices in Chennai, India and Dubai, UAE, with a 100% free profile evaluation, a shortlist drawn only from the 391 institutions accredited by the Malaysian Qualifications Agency (MQA), UK and Australian branch-campus comparisons, and a MYR/INR budget that includes the 6% SST.",
+      "more": "We then prepare your EMGS eVAL documents, guide your Single Entry Visa (SEV) and Malaysia Digital Arrival Card (MDAC), brief you before departure, and help in your first week in Malaysia."
+    }
+  ]
+}

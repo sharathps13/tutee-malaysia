@@ -13,3 +13,8 @@ _v.html
 _vu.html
 _sheet*.html
 _navtest.html
+
+# local secrets for netlify dev (never commit)
+.env
+.env.*
+!.env.example

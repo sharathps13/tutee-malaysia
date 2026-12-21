@@ -20,7 +20,7 @@ function init() {
     { stat: 'RM 14k', h: 'Public tuition, per year, from', p: 'Private universities cost more but stay well below UK, US or Australian fees.', img: 'wm-putrajaya' },
     { phrase: ['Food from three', 'great cuisines'], p: 'Malay, Chinese and Indian kitchens on every street.', img: 'wm-nasilemak' },
     { stat: '12', unit: 'months', h: 'Graduate Pass', p: 'Stay on after your degree, with part-time work in approved sectors.', img: 'wm-skyline' },
-    { stat: 'UK·AU', h: 'Branch campuses', p: 'Monash, Nottingham, Southampton, Heriot-Watt, Curtin, Swinburne: the same degree as at home.', img: 'wm-petronas' },
+    { stat: 'UK·AU', h: 'Branch campuses', p: 'Nottingham, Southampton, Monash, Curtin, Swinburne—the exact same degree at 50–60% lower total cost.', img: 'wm-petronas' },
     { phrase: ['Festivals', 'every month'], p: 'The calendar is full all year round.', img: 'wm-lanterns' },
     { stat: '3', unit: 'cultures', h: 'One campus', p: 'Tamil is widely spoken and South Indian food is everywhere.', img: 'wm-batucaves' },
     { stat: '~4', unit: 'hours', h: 'From Chennai', p: 'A trip home is easy, and lectures and exams all run in English.', img: 'wm-klia' }
