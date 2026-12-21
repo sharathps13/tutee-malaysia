@@ -6,22 +6,25 @@
    screen; the page is never pinned. The dots under the card jump to any review. */
 (function () {
   var root = document.querySelector('[data-pt]'); if (!root) return;
-  // Real Google reviews of Tutee Connect (Chennai), fetched at run time by the shared assets/js/tc-reviews.js from
-  // /api/reviews (netlify/functions/reviews.mjs). Nothing is hardcoded and nothing is stored: the card shows each
-  // review exactly as Google returns it, in Google's order (relevance). Old fields Google doesn't supply (city, topic,
-  // a made-up 5.0) are gone. The AI guide no longer quotes reviews (window.TC_REVIEWS is left unset).
-  var section = root.closest('[data-tc-reviews]'), T = window.TCReviews;
-  if (!section || !T) return;
-  // Testimonials with consent, in one schema: { quote, name, roleOrUniversity, tag }. They are shown only when Google
-  // reviews can't be loaded (API down, key missing). The old placeholder and recycled quotes ("Ramana S.", "Priya K.",
-  // "Rahul V.") have been removed and must not come back.
-  // TODO (marketing): add consented Malaysia student and parent testimonials here before relying on this fallback;
-  // until then it stays empty and the section shows the Google Maps link instead.
-  var TESTIMONIALS = [];
-  T.mount(section, {
-    render: function (d) { build(d.reviews.map(function (r) { return { name: r.author, rating: r.rating, post: r.text, r: r }; })); },
-    empty: function () { if (TESTIMONIALS.length) build(TESTIMONIALS.map(function (q) { return { name: q.name, rating: null, post: q.quote, own: q }; })); else root.hidden = true; }
-  });
+  // Real reviews, copied word for word from the "What our Customers Say" testimonials on https://www.tuteeconnect.com/
+  // (5 stars each there), shown in the original card design. Only the *stars* are added: they mark the phrase the
+  // highlighter sweeps over and are not shown. role, topic and place describe what each review itself says; place is left
+  // empty where the review doesn't say. The old made-up quotes ("Ramana S.", "Priya K.", …) must not come back.
+  // To add a review: copy it exactly from tuteeconnect.com (or a consented student or parent) and add a line below.
+  var T = window.TCReviews;
+  var TESTIMONIALS = [
+    { name: 'Preethi Arumugam', role: 'Postgraduate student', topic: 'Admissions', place: 'Canada', rating: 5,
+      post: 'I would like to happily share my experience with Tutee connect. Starting from the scratch *the assigned coordinator took care of all the process* and made it simple. Now I am happy to pursue my post-graduation in Canada. Thanks for the support.' },
+    { name: 'Saravana Kumar', role: 'Student, after a visa refusal', topic: 'Visa refusal', place: 'Canada', rating: 5,
+      post: 'Thank you so much for the VISA assistance. Though I had previous VISA rejection history to Canada for TRV, the processing team members in Tutee connect have *successfully got me the college offer and visa.* So I would personally appreciate their work.' },
+    { name: 'Blesson Sam Joyson', role: 'Tutee Connect student', topic: 'Education loan', place: '', rating: 5,
+      post: 'I am so glad to congrats tutee connect for their awesome services and handling clients. They *helped me to choose proper course and institute* and made it so easy. Also I would like to thank you for the financial support to avail education loan without any collateral.' },
+    { name: 'Mirza Mustafa Ali', role: 'Student in the UK', topic: 'Post-landing', place: 'United Kingdom', rating: 5,
+      post: 'I am writing from UK. Thank you team for making my dream true and an unexpected *post-landing service merely helped me to settle down* without any big struggles.' },
+    { name: 'Murali Krishnan', role: 'Parent of a student', topic: 'Complex profile', place: 'USA', rating: 5,
+      post: 'My son has gotten the VISA from USA for his higher studies in one of the reputed American institution. Despite his complicated profile background, *the team has significantly worked well* to make this happen. I wish the entire team for the best works.' }
+  ];
+  build(TESTIMONIALS.map(function (q) { return { name: q.name, rating: q.rating, post: q.post, own: q }; }));
 
   function build(VO) {
   // each review runs 5 seconds in all (150 frames, the reference's own length): 108 frames in, a hold, then a 9-frame fade
@@ -66,9 +69,9 @@
     '<div class="pt-stage"><i class="pt-glow" aria-hidden="true"></i>' +
       '<article class="pt-card" aria-live="polite" aria-atomic="true">' +
         '<header class="pt-top"><div class="pt-av" aria-hidden="true"><span></span></div>' +
-          '<div class="pt-who"><div class="pt-nm"><span class="pt-name"></span></div><div class="pt-meta"><span class="pt-role"></span></div></div></header>' +
+          '<div class="pt-who"><div class="pt-nm"><span class="pt-name"></span><span class="pt-badge" title="Tutee Connect family">' + svg('badge', 'pt-bdg') + '</span></div><div class="pt-meta"><span class="pt-role"></span></div></div></header>' +
         '<p class="pt-post tcr-text" id="pt-post-text"></p>' +
-        '<footer class="pt-foot"><div class="pt-it pt-src"></div>' +
+        '<footer class="pt-foot"><div class="pt-it pt-tp">' + svg('msg', 'pt-ic') + '<span class="pt-topic"></span></div><div class="pt-it pt-pl">' + svg('pin', 'pt-ic') + '<span class="pt-city"></span></div><div class="pt-it pt-src"></div>' +
           '<div class="pt-it pt-rate"><div class="pt-pop">' + svg('star', 'pt-ic pt-star') + '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="pt-val" aria-hidden="true">0.0</span><span class="sr-only pt-sr"></span></div></footer>' +
       '</article></div>' +
     '<div class="pt-dots" role="group" aria-label="Choose a review"' + (VO.length < 2 ? ' hidden' : '') + '>' + VO.map(function (v, i) { return '<button type="button" aria-label="Review ' + (i + 1) + ' of ' + VO.length + ', ' + esc(v.name) + '"><i></i></button>'; }).join('') + '</div>';
@@ -83,11 +86,15 @@
 
   function fill(i) {
     var v = VO[i], r = v.r;
-    if (v.own) {   // one of our own testimonials (see TESTIMONIALS above)
+    var tp = $('.pt-tp'), pl = $('.pt-pl'), bd = $('.pt-badge');
+    if (v.own) {   // a tuteeconnect.com testimonial (see TESTIMONIALS above)
       av.innerHTML = '<span>' + esc(initials(v.name) || 'T') + '</span>';
-      $('.pt-name').textContent = v.name; $('.pt-role').textContent = [v.own.roleOrUniversity, v.own.tag].filter(Boolean).join(' · ');
-      $('.pt-src').innerHTML = '';
+      $('.pt-name').textContent = v.name; $('.pt-role').textContent = v.own.role || '';
+      $('.pt-topic').textContent = v.own.topic || ''; tp.hidden = !v.own.topic;
+      $('.pt-city').textContent = v.own.place || ''; pl.hidden = !v.own.place;
+      $('.pt-src').innerHTML = ''; $('.pt-src').hidden = true; bd.hidden = false;
     } else {
+      tp.hidden = pl.hidden = bd.hidden = true; $('.pt-src').hidden = false;
       av.innerHTML = T.url(r.photoUri) ? '<img src="' + esc(r.photoUri) + '" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '<span>' + esc(initials(v.name) || 'G') + '</span>';
       $('.pt-name').innerHTML = T.name(r); $('.pt-role').innerHTML = T.when(r) + ' · Google review';
       $('.pt-src').innerHTML = T.link(r, 'View on Google Maps');
@@ -95,7 +102,7 @@
     $('.pt-sr').textContent = typeof v.rating === 'number' ? 'Rated ' + v.rating + ' out of 5' : '';
     rating = typeof v.rating === 'number' ? v.rating : 0;
     rate.hidden = typeof v.rating !== 'number';
-    words = parse(v.post, true);
+    words = parse(v.post, !v.own);   // our testimonials use *stars* for the highlight; anything else is shown literally
     var hasEm = words.map(function (w) { return w.some(function (s) { return s.em; }); }), n = 0;
     emIdx = hasEm.map(function (e) { return e ? n++ : -1; }); emIdx.count = n;
     post.innerHTML = words.map(function (w, k) {
@@ -105,7 +112,7 @@
     }).join('');
     wordEls = [].slice.call(post.querySelectorAll('.pt-w')); gapEls = [].slice.call(post.querySelectorAll('.pt-gap'));
     dots.forEach(function (d, k) { d.classList.toggle('on', k === i); d.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    T.clamp(post, innerWidth < 761 ? 7 : 6);   // a long review gets "Read more"
+    if (T && T.clamp) T.clamp(post, innerWidth < 761 ? 7 : 6);   // a long review gets "Read more"
   }
 
   // ---------- one frame of the sequence ----------

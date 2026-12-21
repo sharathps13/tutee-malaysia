@@ -1,0 +1,21 @@
+/* "Wait! Are you sure you want to go?" card, shown by tc-leave.js when a visitor heads for the tab bar or close button.
+   Same card as the Singapore page: teal-to-maroon header, three ticks, a red button and a quiet way out. */
+.lv-wrap { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 16px; background: rgba(5, 40, 42, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
+.lv-wrap.on { opacity: 1; }
+.lv-card { position: relative; width: min(440px, 100%); border-radius: 22px; overflow: hidden; background: #fff; color: #0F2930; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); transform: translateY(16px) scale(.97); transition: transform .35s cubic-bezier(.16, 1, .3, 1); font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+.lv-wrap.on .lv-card { transform: none; }
+.lv-top { padding: 26px 24px 20px; background: linear-gradient(135deg, #054041 0%, #0b6466 55%, #8c0304 130%); color: #fff; }
+.lv-ic { display: inline-grid; place-items: center; width: 58px; height: 58px; margin-bottom: 10px; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); font-size: 28px; line-height: 1; }
+.lv-top h2 { margin: 0 0 6px; font-family: "Fraunces", Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: #fff; }
+.lv-top p { margin: 0; font-size: 14.5px; opacity: .9; }
+.lv-body { padding: 18px 24px 24px; }
+.lv-list { list-style: none; margin: 0 0 18px; padding: 0; text-align: left; font-size: 14.5px; }
+.lv-list li { position: relative; padding: 6px 0 6px 28px; }
+.lv-list li::before { content: "\2713"; position: absolute; left: 0; top: 5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #E9F3F4; color: #054041; font-size: 12px; font-weight: 700; }
+.lv-go { display: block; width: 100%; padding: 14px 18px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #A51D2A, #8c0304); box-shadow: 0 10px 24px rgba(140, 3, 4, .3); font: inherit; font-size: 16px; font-weight: 700; color: #fff; cursor: pointer; }
+.lv-go:hover { filter: brightness(1.08); }
+.lv-no { margin-top: 10px; padding: 4px; border: 0; background: none; font: inherit; font-size: 13.5px; color: #5B6E72; text-decoration: underline; cursor: pointer; }
+.lv-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.lv-go:focus-visible, .lv-no:focus-visible, .lv-x:focus-visible { outline: 2px solid #0b6466; outline-offset: 3px; }
+.lv-x:focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .lv-wrap, .lv-card { transition: none; } }

@@ -57,3 +57,6 @@
 .voices .pt-src .tcr-link { color: var(--pt-acc); font-size: 1em; }
 .voices .pt-rate[hidden] { display: none; }
 .voices .pt-dots[hidden] { display: none; }
+/* tuteeconnect.com testimonials: a chip with nothing to say stays out of the row */
+.voices .pt-it[hidden], .voices .pt-badge[hidden] { display: none; }
+.voices .vo-tools .lead a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
