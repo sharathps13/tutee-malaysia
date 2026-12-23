@@ -4,7 +4,7 @@
    board and reveals the answer word by word, with a button to ask the AI guide a follow-up. */
 (function () {
   var root = document.querySelector('[data-fq]'); if (!root) return;
-  var data; try { data = JSON.parse(document.querySelector('[data-faq-data]').textContent); } catch (e) { return; }
+  var data; try { data = TCRG.data(JSON.parse(document.querySelector('[data-faq-data]').textContent)); } catch (e) { return; }
   var gsap = window.gsap, Flip = window.Flip, still = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
   var M = function () { return !!gsap && !still.matches; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -31,7 +31,7 @@
     ['Public: from RM 14,000 a year', 'Private adds 6% service tax', 'Living costs vary by city'],
     ['Not during term', 'Up to 20 hours a week in breaks', 'Immigration approval first'],
     ['Twelve months after your degree', 'Open to 32 nationalities', 'Needs a Malaysian sponsor'],
-    ['Postgraduates can bring family', 'Undergraduates: 17 countries', 'India is not on that list'],
+    ['Postgraduates can bring family', 'Undergraduates: 17 countries', TCRG.x('India is not on that list')],
     ['Housing near your campus', 'Pre-departure briefing', 'First-week help with banking']
   ];
   // the answers where people most often want a person next: 02 Student Pass, 04 cost, 06 Graduate Pass, 07 family

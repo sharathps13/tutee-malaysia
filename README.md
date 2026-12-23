@@ -280,3 +280,34 @@ section above the FAQ holds the same facts in plain HTML: the at-a-glance table,
 - **Canonical:** defaults to this site's own address. Set `CANONICAL_URL` in Netlify (for example
   `https://www.tuteeconnect.com/study-in-malaysia`) only once that URL serves this page.
 - Update `article:modified_time` (and `dateModified` in the WebPage JSON-LD) when the facts change.
+
+## India and UAE versions
+
+One page, two versions: visitors in the UAE see UAE wording, phone, WhatsApp, form country code and office order;
+India and every other country see the India version. Added December 2026, same scheme as the Australia site.
+
+- `netlify/edge-functions/region.js` writes `data-region="ae"` or `"in"` on `<html>`. Order: `?region=ae` / `?region=in`
+  in the address, then the visitor's own choice (cookie `tc_uae` / `tc_india`), then Netlify's country, else India.
+- `assets/js/region.js` (in `<head>`, before the other scripts) applies it, removes the wording that doesn't apply, and
+  holds `PHRASES`: the India phrase and its UAE replacement for text built by JavaScript.
+- In `index.html`, `<span data-rg="in">` and `<span data-rg="ae">` hold the two versions of a sentence. Edit both.
+- The Quick answers use `[[India||UAE]]` in `scripts/aeo-content.json`; the guide uses `PHRASES`. Run
+  `node scripts/aeo-build.mjs` after editing either.
+- To check either version from anywhere, open the page with `?region=ae` or `?region=in`.
+- Rules that depend on nationality (dependants, Graduate Pass, scholarships, loans) say so in the UAE version. Don't
+  replace that with a yes or no: people in the UAE hold many passports.
+
+## Phone layouts
+
+Up to 760px wide, eleven sections use their own phone design, chosen by the owner in December 2026: Home, Why Malaysia,
+Destinations, What we do, Universities, Student Pass, Life, Escapes, Funding, Key facts and the footer. Course finder,
+Family, Stories, FAQ and Free evaluation keep the shared design. Wider screens are not affected.
+
+- `assets/js/phone-layouts.js` builds them the first time the screen is phone-width. The words come from the same data the
+  desktop scenes use, so edit them there: `window.WHY` and `window.CX` in `sections-data.js`, `svc-data.js`,
+  `play-city.js` (regions), `life-fx.js` (festivals), `fund-reel.js`, `lenders.js` and `escapes-strip.js`.
+- `assets/css/phone-layouts.css` styles them. Everything sits in phone-width media queries.
+- The six Key facts figures are written in `index.html` (`.mv-figs`). When a fact in the table changes, change it there too.
+- Each photo has a small copy for phones, `<name>-p.jpg`. When you replace a photo, replace its copy as well.
+- The 3D scenes, the flying Home photos and the footer skyline don't load or run on a phone-width screen
+  (`TCPerf.whenWide` in `perf.js`).

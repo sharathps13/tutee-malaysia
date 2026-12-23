@@ -13,14 +13,22 @@
   if (!root || !window.CX || !window.CX.places) return;
   var G = window.gsap, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var P = './assets/img/photos/';
-  var TRIP = {
+  // the trip from Chennai (India version) or Dubai (UAE version)
+  var UAE = TCRG.r === 'ae';
+  var TRIP = UAE ? {
+    KUL: { t: 'About 7 h', how: 'nonstop to KLIA' },
+    SGR: { t: 'About 7 h', how: 'KLIA itself is in Selangor' },
+    PEN: { t: '7 h + 1 stop', how: 'via Kuala Lumpur' },
+    MLK: { t: 'About 9 h', how: '7 h to KLIA, then 2 h by road' },
+    BOR: { t: '7 h + 1 stop', how: 'via Kuala Lumpur' }
+  } : {
     KUL: { t: 'About 4 h', how: 'direct to KLIA' },
     SGR: { t: 'About 4 h', how: 'KLIA itself is in Selangor' },
     PEN: { t: 'About 3¾ h', how: 'direct to Penang' },
     MLK: { t: 'About 6 h', how: '4 h to KLIA, then 2 h by road' },
     BOR: { t: 'About 6 h', how: '4 h to KL, then about 2 h on' }
   };
-  var MAA = [13.0827, 80.2707];
+  var MAA = UAE ? [25.2532, 55.3657] : [13.0827, 80.2707];   // Dubai or Chennai
   function km(p) {
     var r = Math.PI / 180, a = Math.sin((p.lat - MAA[0]) * r / 2), b = Math.sin((p.lon - MAA[1]) * r / 2);
     var h = a * a + Math.cos(MAA[0] * r) * Math.cos(p.lat * r) * b * b;
@@ -32,9 +40,10 @@
   var places = window.CX.places.map(function (p) {
     var x = TRIP[p.code] || { t: '', how: '' };
     return { name: p.name, tag: p.tag, code: p.code, color: p.color, count: p.count, text: p.text, chips: p.chips,
-      km: km(p).toLocaleString('en-IN'), trip: x.t, how: x.how, thumb: P + p.img + '-w.jpg',
+      km: km(p).toLocaleString('en-IN'), trip: x.t, how: x.how, img: p.img, thumb: P + p.img + '-w.jpg',
       href: './universities.html?state=' + encodeURIComponent(p.states[0]) };
   });
+  (window.TCDATA = window.TCDATA || {}).places = places;   // also read by phone-layouts.js
   var buzz = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
   // ---------- markup ----------
@@ -68,7 +77,7 @@
     notes.innerHTML = '<small>Now playing · record ' + pad(i + 1) + ' of ' + pad(places.length) + ' · ' + esc(p.tag) + '</small><h3>' + esc(p.name) + '</h3><p>' + esc(p.text) + '</p>' +
       '<ol class="vn-tracks">' +
         '<li><i>A1</i><span>Campuses</span><u></u><b>' + p.count + '</b></li>' +
-        '<li><i>A2</i><span>From Chennai</span><u></u><b>' + p.km + ' km</b></li>' +
+        '<li><i>A2</i><span>From ' + TCRG.city + '</span><u></u><b>' + p.km + ' km</b></li>' +
         '<li><i>A3</i><span>The trip<small>' + esc(p.how) + '</small></span><u></u><b>' + esc(p.trip) + '</b></li>' +
         '<li><i>B1</i><span>Featuring</span><u></u><b>' + p.chips.length + (p.chips.length === 1 ? ' university' : ' universities') + '</b></li>' +
       '</ol>' +

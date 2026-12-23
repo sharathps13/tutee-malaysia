@@ -70,7 +70,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
   function pick(id) { for (var i = 0; i < KB.length; i++) if (KB[i].id === id) return { text: KB[i].a, chips: KB[i].c || [] }; return null; }
-  var WA = '[WhatsApp a counsellor](https://wa.me/917010902329)';
+  var WA = '[WhatsApp a counsellor](https://wa.me/' + TCRG.wa + ')';
   var EVAL = '[free evaluation](#begin)';
   var FALLBACK_CHIPS = ['How does the Student Pass work?', 'How much does it cost?', 'Computing in Kuala Lumpur', 'Talk to a counsellor'];
 
@@ -160,7 +160,7 @@
   /* ------------------------------------------------------------------ *
    * Knowledge base — written from this page's own copy
    * ------------------------------------------------------------------ */
-  var KB = [
+  var KB = TCRG.data([
     { id: 'apply', t: 'What you need to apply', k: 'application need document passport transcript requirement eligibility admission start gmat apply how',
       a: "To apply to study in Malaysia you need:\n- A **passport valid for at least 18 months**\n- Your **academic transcripts**\n- **Proof of English** from the EMGS list: MUET, IELTS, TOEFL iBT, PTE Academic, Cambridge English or ELS\n\nAttach the English certificate to your application, or EMGS may not grant a pass for the full length of your course. Some postgraduate courses, **MBAs** in particular, also ask for a **GMAT** score or work experience.\n\nIt starts with a [free evaluation](#begin): six quick questions, then a counsellor calls you with a shortlist.",
       c: ['How does the Student Pass work?', 'Is Duolingo accepted?', 'How much does it cost?'] },
@@ -221,7 +221,7 @@
     { id: 'malay', t: 'Malay phrases', k: 'malay phrase language local speak bahasa selamat terima kasih jom makan word',
       a: "A few words to speak like a local:\n- **Selamat datang**: welcome\n- **Terima kasih**: thank you\n- **Apa khabar?**: how are you?\n- **Berapa harga?**: how much is it?\n- **Jom makan!**: let's eat!\n- **Boleh**: can / OK\n- **Tapau**: takeaway\n- **Selamat pagi**: good morning\n\nLectures and exams all run in **English**.",
       c: ['What is the food like?'] },
-    { id: 'distance', t: 'Distance from home', k: 'far home hour flight chennai india travel back fly time',
+    { id: 'distance', t: 'Distance from home', k: 'far home hour flight chennai india dubai uae travel back fly time ahead zone',
       a: "Malaysia is about **4 hours from Chennai** by air, so a short-notice trip home is easy. Penang has direct flights too, and Kuala Lumpur International Airport (**KLIA**) is in Selangor.",
       c: ['Why study in Malaysia?', 'Where could I live?'] },
     { id: 'evaluation', t: 'The free evaluation', k: 'free evaluation counsellor profile call shortlist plan next step start question begin',
@@ -239,7 +239,7 @@
     { id: 'intake', t: 'Intakes', k: 'intake start month semester deadline session january september february',
       a: "Intakes and deadlines are set by **each institution and course**, and they change from year to year, so I'd rather not guess a list. Tell us when you'd like to start in the " + EVAL + " (it asks for your intake) and a counsellor comes back with the courses that fit, or " + WA + ".",
       c: ['What do I need to apply?', 'How does the Student Pass work?'] }
-  ];
+  ]);   // TCRG.data: the UAE wording, from assets/js/region.js
   var DF = {}, KBI = [];
   KB.forEach(function (e) {
     var w = {};
@@ -407,7 +407,7 @@
       return Promise.resolve({ text: 'You\'re welcome! Anything else I can help with?', chips: ['Evaluate my profile', 'Which universities are ranked highest?'] });
     if (/^(bye|goodbye|see you|cya)\b/.test(q)) return Promise.resolve({ text: 'Good luck with your Malaysia plans! A counsellor is a message away whenever you need one: ' + WA + '.', chips: ['Evaluate my profile'] });
     if (/\b(talk|speak|chat) (to|with) (a |an )?(counsellor|counselor|human|person|someone|agent)\b|^talk to a counsellor$/.test(q))
-      return Promise.resolve({ text: 'Of course. ' + WA + ' any time, call **+91 701-090-2329**, or book a ' + EVAL + ' and a counsellor calls you with a shortlist, a budget and a Student Pass plan.', chips: ['What happens in the free evaluation?'] });
+      return Promise.resolve({ text: 'Of course. ' + WA + ' any time, call **' + TCRG.tel + '**, or book a ' + EVAL + ' and a counsellor calls you with a shortlist, a budget and a Student Pass plan.', chips: ['What happens in the free evaluation?'] });
     if (/^(evaluate my profile|start my free evaluation|get my free malaysia plan)$/.test(q)) return Promise.resolve(pick('evaluation'));
 
     var unsure = needsCounsellor(q);
@@ -436,7 +436,7 @@
       if (/^(why|should i|is it worth|what makes|what is good about|whats good about|benefits? of)\b/.test(q) && !fld && !uni && !st && !/\b(pass|visa|work|family|cost|fee)\b/.test(q)) return byId('why');
       if (/\b(who|what) are you\b|\bare you (a )?(bot|robot|human|real|ai)\b|\byour name\b/.test(q)) return byId('ai');
       if (/\bduolingo\b/.test(q)) return byId('duolingo');
-      if (/\b(other|more|different) (countr\w*|destination\w*)\b|\b(study|studying|go)\b.*\b(usa|america|uk|united kingdom|canada|australia|new zealand|ireland|germany|france|finland|dubai|uae|singapore)\b/.test(q) && !/\bbranch|campus|degree certificate\b/.test(q))
+      if (/\b(other|more|different) (countr\w*|destination\w*)\b|\b(study|studying|go)\b.*\b(usa|america|uk|united kingdom|canada|australia|new zealand|ireland|germany|france|finland|singapore)\b|\b(study|studying|go)\b.*\b(in|to) (the )?(dubai|uae|emirates)\b/.test(q) && !/\bbranch|campus|degree certificate\b/.test(q))
         return { text: 'This page is about **studying in Malaysia**. Tutee Connect\'s counsellors can talk you through other destinations too: ' + WA + '.', chips: ['Why study in Malaysia?', 'Tell me about branch campuses'] };
 
       // Contact details, asked in many ways
@@ -507,7 +507,7 @@
       // Semester-break escapes, by name or as a list
       var esc0 = findEscape(q);
       if (esc0 && !/\b(universit\w*|college\w*)\b/.test(q)) return escapeAnswer(esc0);
-      if (/\b(escape\w*|trip\w*|weekend\w*|getaway\w*|holiday\w*|travel\w*|visit|places to see|things to do)\b/.test(q) && /\b(break\w*|weekend\w*|holiday\w*|where|places?|go|visit|travel)\b/.test(q) && !/\b(home|india|chennai)\b/.test(q)) return escapesAnswer();
+      if (/\b(escape\w*|trip\w*|weekend\w*|getaway\w*|holiday\w*|travel\w*|visit|places to see|things to do)\b/.test(q) && /\b(break\w*|weekend\w*|holiday\w*|where|places?|go|visit|travel)\b/.test(q) && !/\b(home|india|chennai|dubai|uae)\b/.test(q)) return escapesAnswer();
       if (/\b(review\w*|testimonial\w*|what (do|did) (students|parents) say|feedback|experience\w*)\b/.test(q)) { var rv = reviewsAnswer(); if (rv) return rv; }
       if (/\b(what comes after|after the graduate pass)\b/.test(q)) return byId('career');
       if (/\b(papers?|documents?|certificates?|checklist)\b/.test(q) && /\b(family|spouse|wife|husband|children|kids|parents?|dependants?|dependents?)\b/.test(q)) return byId('familydocs');

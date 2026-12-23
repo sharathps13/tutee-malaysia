@@ -67,6 +67,7 @@
       { k: 'raya', img: 'f-raya', when: 'Islamic calendar', name: 'Hari Raya Aidilfitri', text: 'The end of Ramadan, and open houses where everyone is welcome.', months: null },
       { k: 'merdeka', img: 'f-merdeka', when: '31 August', name: 'Merdeka Day', text: 'Independence Day, with fireworks over Kuala Lumpur.', months: [7] }
     ];
+    (window.TCDATA = window.TCDATA || {}).fest = FEST;   // also read by phone-layouts.js
     var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var now = new Date(), m0 = now.getMonth(), N = FEST.length;
     // what comes next, from today's date: Merdeka has a fixed day; the new-year festivals fall in January or February

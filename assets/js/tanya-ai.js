@@ -8,7 +8,7 @@
   var gsap = window.gsap, still = matchMedia('(prefers-reduced-motion: reduce)');
   var M = function () { return !!gsap && !still.matches; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var faq = []; try { faq = JSON.parse(document.querySelector('[data-faq-data]').textContent); } catch (e) {}
+  var faq = []; try { faq = TCRG.data(JSON.parse(document.querySelector('[data-faq-data]').textContent)); } catch (e) {}
 
   // what to suggest while each section is on screen
   var SUGG = {
@@ -133,15 +133,15 @@
     if (/^\s*(hi|hello|hey|hai|hola|salam|selamat|good (morning|afternoon|evening))\b/.test(low) && words(q).length < 5) return 'Hello! Ask me about **visas, costs, universities, scholarships, part-time work or family**, and I\'ll pull the answer from this website.';
     if (/(thank|terima kasih|thx|cheers)/.test(low) && words(q).length < 6) return 'You\'re welcome! Anything else about studying in Malaysia?';
     // contact details and offices, exactly as printed in the Free evaluation section
-    if (/\b(contact|reach you|phone number|email|whatsapp|call you|office|offices|address|where are you|located)\b/.test(low)) return 'Talk to a counsellor any time on [WhatsApp](https://wa.me/917010902329), or call **+91 701-090-2329** (India) or **+971 55-379 9068** (UAE). Email **info@tuteeconnect.com**.\n- India office: 1st Floor, ALA Corner Complex, Virugambakkam, Chennai 600092\n- UAE office: Tutee Connect LLC FZ, Meydan Grandstand, Dubai\n\nOr book a [free evaluation](#begin) and a counsellor calls you.';
+    if (/\b(contact|reach you|phone number|email|whatsapp|call you|office|offices|address|where are you|located)\b/.test(low)) return TCRG.x('Talk to a counsellor any time on [WhatsApp](https://wa.me/917010902329), or call **+91 701-090-2329** (India) or **+971 55-379 9068** (UAE). Email **info@tuteeconnect.com**.\n- India office: 1st Floor, ALA Corner Complex, Virugambakkam, Chennai 600092\n- UAE office: Tutee Connect LLC FZ, Meydan Grandstand, Dubai\n\nOr book a [free evaluation](#begin) and a counsellor calls you.');
     current = where();
     var res = search(q, ctx);
     var top = res[0], qt = toks(q).filter(function (w) { return w.length > 3; });
     // a question built on words this site never uses (say, another country) is not one it can answer
     var unknown = qt.filter(function (w) { return !IDX.df[w] && !SYN[w]; }).length;
     if (!top || top.s < MIN || !top.hits || (unknown && unknown >= qt.length - top.hits)) {
-      if (/(whatsapp|phone|call|contact|talk|counsel|human|person|someone)/.test(low)) return 'You can talk to a counsellor any time on [WhatsApp](https://wa.me/917010902329), or book a [free evaluation](#begin) and one will call you.';
-      return 'I couldn\'t find that on this website. A counsellor can answer it for your profile: book a [free evaluation](#begin) or [WhatsApp us](https://wa.me/917010902329).';
+      if (/(whatsapp|phone|call|contact|talk|counsel|human|person|someone)/.test(low)) return 'You can talk to a counsellor any time on [WhatsApp](https://wa.me/' + TCRG.wa + '), or book a [free evaluation](#begin) and one will call you.';
+      return 'I couldn\'t find that on this website. A counsellor can answer it for your profile: book a [free evaluation](#begin) or [WhatsApp us](https://wa.me/' + TCRG.wa + ').';
     }
     var out;
     if (top.d.faq) out = '**' + top.d.faq.q + '**\n' + top.d.faq.a;
@@ -215,7 +215,7 @@
     var bubble = msg('ai', '<span class="ta-think"><i></i><i></i><i></i></span>');
     busy = true;
     var t0 = Date.now(), wait = M() ? 500 + Math.random() * 400 : 0;
-    var fallback = function () { try { return { text: answer(q, (extraCtx + ' ' + lastQ).trim()), chips: null }; } catch (e) { return { text: 'Something went wrong on my side. Try asking another way, or [WhatsApp a counsellor](https://wa.me/917010902329).', chips: null }; } };
+    var fallback = function () { try { return { text: answer(q, (extraCtx + ' ' + lastQ).trim()), chips: null }; } catch (e) { return { text: 'Something went wrong on my side. Try asking another way, or [WhatsApp a counsellor](https://wa.me/' + TCRG.wa + ').', chips: null }; } };
     // the answer engine first (live directory data, the page's own data, the knowledge base); the page-text search if it has nothing
     var brain = window.TuteeBrain ? window.TuteeBrain.answer(q).catch(function () { return null; }) : Promise.resolve(null);
     brain.then(function (r) {

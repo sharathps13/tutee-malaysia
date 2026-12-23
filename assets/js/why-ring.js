@@ -15,16 +15,7 @@ function init() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stage = root.querySelector('.wm-stage'), cv = root.querySelector('.wm-gl');
   const P = './assets/img/photos/';
-  const CARDS = [
-    { stat: '391', h: 'EMGS institutions', p: 'Research universities, private universities, branch campuses and colleges, all registered for international students.', img: 'wm-campus' },
-    { stat: 'RM 14k', h: 'Public tuition, per year, from', p: 'Private universities cost more but stay well below UK, US or Australian fees.', img: 'wm-putrajaya' },
-    { phrase: ['Food from three', 'great cuisines'], p: 'Malay, Chinese and Indian kitchens on every street.', img: 'wm-nasilemak' },
-    { stat: '12', unit: 'months', h: 'Graduate Pass', p: 'Stay on after your degree, with part-time work in approved sectors.', img: 'wm-skyline' },
-    { stat: 'UK·AU', h: 'Branch campuses', p: 'Nottingham, Southampton, Monash, Curtin, Swinburne—the exact same degree at 50–60% lower total cost.', img: 'wm-petronas' },
-    { phrase: ['Festivals', 'every month'], p: 'The calendar is full all year round.', img: 'wm-lanterns' },
-    { stat: '3', unit: 'cultures', h: 'One campus', p: 'Tamil is widely spoken and South Indian food is everywhere.', img: 'wm-batucaves' },
-    { stat: '~4', unit: 'hours', h: 'From Chennai', p: 'A trip home is easy, and lectures and exams all run in English.', img: 'wm-klia' }
-  ];
+  const CARDS = window.WHY;   // the eight reasons, from sections-data.js
   const N = CARDS.length + 1; /* the last one is the plain sheet */
 
   let ok = false; if (window.TCPerf) ok = window.TCPerf.glCheck('webgl2'); else try { const t = document.createElement('canvas'); ok = !!t.getContext('webgl2'); } catch (e) {}

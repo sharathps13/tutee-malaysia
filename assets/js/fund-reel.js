@@ -67,6 +67,7 @@
         '<div class="frl-sec"><span>' + ico('food') + 'Restaurants</span><span>' + ico('fuel') + 'Petrol kiosks</span><span>' + ico('shop') + 'Mini markets</span><span>' + ico('hotel') + 'Hotels</span></div>' +
         '<span class="frl-stamp frl-stamp--ok">Approved<small>by Immigration, before you start</small></span></div>' }
   ];
+  (window.TCDATA = window.TCDATA || {}).fund = CH;   // also read by phone-layouts.js
   function words(t) {
     var out = [], em = false;
     t.split(/\s+/).forEach(function (w) { var s = w; var open = s[0] === '*'; if (open) { em = true; s = s.slice(1); } var close = /\*[.,!?]?$/.test(s); s = s.replace('*', ''); out.push({ t: s, em: em }); if (close) em = false; });

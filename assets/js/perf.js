@@ -102,10 +102,18 @@
     }
   };
 
-  // ---------- the WebGL scenes load just in time ----------
+  // runs fn now, or, on a phone-width screen (where phone-layouts.js shows lighter layouts), once the screen gets wider
+  TCPerf.phone = matchMedia('(max-width: 760px)');
+  TCPerf.whenWide = function (fn) {
+    var mq = TCPerf.phone; if (!mq.matches || !mq.addEventListener) return fn();
+    mq.addEventListener('change', function go() { if (mq.matches) return; mq.removeEventListener('change', go); fn(); });
+  };
+
+  // ---------- the WebGL scenes load just in time (never on a phone-width screen) ----------
   var LAZY = [['why', './assets/js/why-ring.js'], ['services', './assets/js/services-mono.js'], ['unis', './assets/js/crests.js']];
   var loaded = {};
-  function load(i) { var m = LAZY[i]; if (!m || loaded[m[0]]) return; loaded[m[0]] = true; var t = performance.now();
+  function load(i) { var m = LAZY[i]; if (!m || loaded[m[0]]) return; loaded[m[0]] = true; TCPerf.whenWide(function () { bring(m); }); }
+  function bring(m) { var t = performance.now();
     // import() in a classic script resolves against the script's own folder, so give it the page-relative URL in full
     import(new URL(m[1], document.baseURI).href).then(function () { if (window.__perfDebug) console.log('[perf] scene ready', m[1], Math.round(performance.now() - t) + 'ms'); }, function (e) { console.warn('scene failed to load', m[1], e); }); }
   function setup() {

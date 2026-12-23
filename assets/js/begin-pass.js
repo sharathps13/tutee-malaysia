@@ -15,7 +15,7 @@
   function ccOptions() { var t = document.querySelector('template[data-cc]'); return t ? t.innerHTML : CODES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + ' (' + c[0] + ')</option>'; }).join(''); }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && !!window.gsap;
-  function newState() { return { name: '', email: '', country_code: '+91', phone_number: '', study_level: '', intake: '', message: '', destination: 'General Malaysia Inquiry' }; }
+  function newState() { return { name: '', email: '', country_code: TCRG.cc, phone_number: '', study_level: '', intake: '', message: '', destination: 'General Malaysia Inquiry' }; }
   function first(s) { return String(s.name || '').trim().split(/\s+/)[0] || 'friend'; }
   function q(step, s) { return step.q.replace('{first}', esc(first(s))); }
   function valid(step, s) {
@@ -55,7 +55,7 @@
   // the payload the live form posts; this preview never sends it
   function payload(s) { var d = { name: s.name.trim(), email: s.email.trim(), phone: s.country_code + ' ' + s.phone_number.trim(), study_level: s.study_level, intake: s.intake, targetIntake: s.intake, destination: s.destination, subject: 'New Lead from Tutee Connect Landing Page!', from_name: 'Tutee Connect Notification System' }; if (s.message.trim()) d.message = s.message.trim(); return d; }
   // posts exactly what the old study-passport form posted
-  var NO_SEND = 'We could not send that from here. Please message us on WhatsApp at +91 70109 02329 and a counsellor will take it from there.';
+  var NO_SEND = 'We could not send that from here. Please message us on WhatsApp at ' + TCRG.tel + ' and a counsellor will take it from there.';
   function viaApi(d) {
     return fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) {

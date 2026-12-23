@@ -254,7 +254,7 @@
       var ar = parseFloat(el.style.getPropertyValue('--ar')) || 1.5;
       return { el: el, i: i, ang: i * 2.399963 + .4, rad: .74 + (i % 4) * .1, z0: (SPAN / 16) * i, w: ar > 1 ? 300 : 210 };
     });
-    var feat = -1, featT = -1e9, drift = 0, sc = 0, rx = 0, ry = 0, trx = 0, try_ = 0, last = 0, on = true, raf = 0, mob = false;
+    var feat = -1, featT = -1e9, drift = 0, sc = 0, rx = 0, ry = 0, trx = 0, try_ = 0, last = 0, on = true, raf = 0, mob = false, still = window.matchMedia('(max-width: 760px)');
     function feature(i) {
       if (i === feat) return; feat = i; featT = performance.now();
       var im = bgImgs[i];
@@ -271,7 +271,10 @@
       var hit = document.elementsFromPoint(e.clientX, e.clientY).filter(function (x) { return x.classList && x.classList.contains('hg-card'); })[0];
       if (hit) feature(+hit.getAttribute('data-hg'));
     });
+    /* phones show one still photo (phone-layouts.css), so nothing flies there */
+    function run() { if (!raf && !still.matches) { last = 0; raf = requestAnimationFrame(frame); } }
     function frame(now) {
+      raf = 0; if (still.matches) return;
       raf = requestAnimationFrame(frame);
       var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
       var W = window.innerWidth, H = window.innerHeight, y = window.scrollY;
@@ -304,8 +307,8 @@
       });
       if (best > -1 && now - featT > (y > 40 ? 2600 : 5200)) feature(best);
     }
-    feature(0);
-    raf = requestAnimationFrame(frame);
+    feature(0); run();
+    if (still.addEventListener) still.addEventListener('change', function () { if (still.matches) feature(0); else run(); });
     return { layer: layer };
   })();
   var heroSplit = null;
@@ -320,7 +323,7 @@
       .from('.hg-stage', { scale: 1.6, opacity: 0, duration: 2.4, ease: 'expo.out' }, 0)
       .from('.hg-cap', { y: 30, opacity: 0, duration: 1, ease: 'expo.out' }, .6);
   }
-  if (motion && ST) {
+  if (motion && ST && !phoneW) {
     gsap.to('[data-hero-copy]', { yPercent: -22, opacity: 0, scale: .92, ease: 'none', scrollTrigger: { trigger: '[data-hero-copy]', start: 'top top', end: 'bottom 25%', scrub: true } });
     $$('[data-hg-words] span').forEach(function (w) {
       gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 95%', end: 'bottom 5%', scrub: .4 } })
@@ -949,7 +952,7 @@
       e.preventDefault(); var q = input.value.trim(); if (!q) return; input.value = '';
       var i = match(q);
       if (i > -1) ask(i, q);
-      else { bubble('me', esc(q)); reply('Good question. That one needs a counsellor who can see your profile. <a href="https://wa.me/917010902329" target="_blank" rel="noopener">Ask us on WhatsApp ↗</a> or book a <a href="#begin">free evaluation</a>.', function () { suggest(-1); }); }
+      else { bubble('me', esc(q)); reply('Good question. That one needs a counsellor who can see your profile. <a href="https://wa.me/' + TCRG.wa + '" target="_blank" rel="noopener">Ask us on WhatsApp ↗</a> or book a <a href="#begin">free evaluation</a>.', function () { suggest(-1); }); }
     });
     $$('[data-qchips] .qc').forEach(function (b) { b.addEventListener('click', function () { ask(+b.getAttribute('data-q')); if (window.innerWidth < 900) $('[data-chat]').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
     var started = false;
@@ -1135,6 +1138,7 @@
     var TIERS = [[0, .56, 1], [.56, .655, .9], [.655, .735, .8], [.735, .795, .69], [.795, .845, .58], [.845, .882, .46], [.882, .905, .36], [.905, .935, .22]];
     var rnd = (function () { var s = 7; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
     function layout() {
+      if (!box.clientHeight) { H = 0; return; }   // not shown on phones
       dpr = Math.min(window.devicePixelRatio || 1, 1.75); W = box.clientWidth; H = box.clientHeight; mob = W < 760;
       cv.width = bg.width = Math.round(W * dpr); cv.height = bg.height = Math.round(H * dpr);
       var th = H * (mob ? .56 : .84), tw = mob ? Math.min(W * .17, 78) : Math.min(W * .072, 118), cx = mob ? W * .5 : W * .74, ground = H;
@@ -1190,7 +1194,7 @@
       if (parts.length > 900) parts.splice(0, parts.length - 900);
     }
     function frame(now) {
-      if (!live) { raf = 0; return; }
+      if (!live || !H) { raf = 0; return; }
       raf = requestAnimationFrame(frame);
       var t = reduce ? 0 : now / 1000;   // reduced motion: the windows and the tower lights hold still
       gx += (mx - gx) * .18; gy += (my - gy) * .18; boost += (boostT - boost) * .08;
@@ -1230,7 +1234,7 @@
     }
     function start() { if (!raf) raf = requestAnimationFrame(frame); }
     layout();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(); if (live) start(); }, 150); });
     box.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (gx < -1000) { gx = mx; gy = my; } });
     box.addEventListener('pointerleave', function () { mx = my = -1e4; gx = gy = -1e4; });
     box.addEventListener('click', function (e) { if (e.target.closest('a')) return; var r = box.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top); });

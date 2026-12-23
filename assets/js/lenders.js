@@ -16,6 +16,7 @@
     { n: 'InCred', f: 'incred.jpg', t: 'nbfc' }, { n: 'MPOWER Financing', f: 'mpower.jpg', t: 'intl' }, { n: 'Prodigy Finance', f: 'prodigy.jpg', t: 'intl' },
     { n: 'Union Bank of India', f: 'union.jpg', t: 'bank' }, { n: 'Auxilo', f: 'auxilo.jpg', t: 'nbfc' }, { n: 'Avanse', f: 'avanse.jpg', t: 'nbfc' }, { n: 'Axis Bank', f: 'axis.jpg', t: 'bank' }
   ];
+  (window.TCDATA = window.TCDATA || {}).lenders = LENDERS;   // also read by phone-layouts.js
   var count = function (t) { return LENDERS.filter(function (l) { return !t || l.t === t; }).length; };
 
   // ---------- build ----------
@@ -92,7 +93,7 @@
       '<div class="lp-ch"><span class="lp-logo"><img src="' + L + l.f + '" alt=""></span><div><b>' + esc(l.n) + '</b><small>' + TYPES[l.t] + ' · education-loan partner</small></div></div>' +
       '<ul><li>Covers <b>tuition and accommodation</b></li><li><b>Collateral or non-collateral</b>, depending on your profile</li><li>Paperwork handled <b>alongside your offer letter</b></li></ul>' +
       '<p class="lp-note">Rates and limits are set by the lender. Your counsellor compares the lenders for your profile before you apply.</p>' +
-      '<div class="lp-acts"><a class="btn btn--sun btn--sm" href="https://wa.me/917010902329?text=' + msg + '" target="_blank" rel="noopener">Ask about ' + esc(l.n.replace(/ (Financing|Finance|of India)$/, '')) + '</a><a class="btn btn--glass btn--sm" href="#begin" data-lp-close>Compare lenders</a></div>';
+      '<div class="lp-acts"><a class="btn btn--sun btn--sm" href="https://wa.me/' + TCRG.wa + '?text=' + msg + '" target="_blank" rel="noopener">Ask about ' + esc(l.n.replace(/ (Financing|Finance|of India)$/, '')) + '</a><a class="btn btn--glass btn--sm" href="#begin" data-lp-close>Compare lenders</a></div>';
   }
   function place(tile) {
     var rr = root.getBoundingClientRect(), tr = tile.getBoundingClientRect(), cw = card.offsetWidth;

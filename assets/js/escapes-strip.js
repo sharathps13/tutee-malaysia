@@ -44,7 +44,7 @@
     var go = function () { imgs.forEach(function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); };
     if (!('IntersectionObserver' in window)) return go();
     var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '100% 0px' });
-    o.observe(root.closest('section') || root);
+    if (window.TCPerf) TCPerf.whenWide(function () { o.observe(root.closest('section') || root); }); else o.observe(root.closest('section') || root);
   })();
   dotsEl.innerHTML = B.ESC.map(function (e, i) { return '<button type="button" data-i="' + i + '" title="' + esc(e.name) + '">' + pad(i + 1) + ' ' + esc(e.name.split(' ')[0]) + '</button>'; }).join('');
   var dots = [].slice.call(dotsEl.children), active = -1;

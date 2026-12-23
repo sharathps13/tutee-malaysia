@@ -4,6 +4,7 @@
    Here it prints "Study in Malaysia" in the page's own type, white and sun gold, the dots fly in to assemble the title
    after the loader, and the real heading text stays in the page (transparent) for screen readers and search. */
 (function () {
+  if (window.TCPerf && TCPerf.phone.matches) return;   // phones show the title as plain type
   var h1 = document.querySelector('[data-ht]'); if (!h1) return;
   var lines = [].slice.call(h1.querySelectorAll('[data-hl]')); if (!lines.length) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
